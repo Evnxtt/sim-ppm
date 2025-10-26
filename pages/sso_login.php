@@ -1,11 +1,13 @@
 <?php
-require_once __DIR__ . '/../../config/config.php';
-require_once __DIR__ . '/../../lib/helpers.php';
+require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../lib/helpers.php';
 
 // Di sistem nyata, ini redirect ke IdP. Di stub, kita tampilkan form "ticket" + email.
 ?>
-<?php include __DIR__ . '/../../partials/header.php';
-include __DIR__ . '/../../partials/navbar.php'; ?>
+<?php 
+include __DIR__ . '/../partials/header.php';
+include __DIR__ . '/../partials/navbar.php'; 
+?>
 <div class="card shadow-sm">
     <div class="card-header bg-white">
         <h6 class="mb-0">SSO Stub</h6>
@@ -20,4 +22,6 @@ include __DIR__ . '/../../partials/navbar.php'; ?>
         </form>
     </div>
 </div>
-<?php include __DIR__ . '/../../partials/footer.php'; ?>
+<?php 
+include __DIR__ . '/../partials/footer.php'; 
+?>

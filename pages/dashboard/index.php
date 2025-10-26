@@ -1,12 +1,12 @@
 <?php
-require_once __DIR__ . '/../../config/config.php';
-require_once __DIR__ . '/../../config/db.php';
-require_once __DIR__ . '/../../lib/helpers.php';
+require_once dirname(__DIR__, 2) . '/config/config.php';
+require_once dirname(__DIR__, 2) . '/config/db.php';
+require_once dirname(__DIR__, 2) . '/lib/helpers.php';
 require_login();
 require_any_role(['admin', 'manajer_skema', 'pimpinan']);
 
-include __DIR__ . '/../../partials/header.php';
-include __DIR__ . '/../../partials/navbar.php';
+include dirname(__DIR__, 2) . '/partials/header.php';
+include dirname(__DIR__, 2) . '/partials/navbar.php';
 ?>
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h6 class="mb-0">Dashboard Eksekutif</h6>
@@ -196,4 +196,4 @@ include __DIR__ . '/../../partials/navbar.php';
     document.getElementById('yearSel').addEventListener('change', e => load(e.target.value));
     load();
 </script>
-<?php include __DIR__ . '/../../partials/footer.php'; ?>
+<?php include dirname(__DIR__, 2) . '/partials/footer.php'; ?>

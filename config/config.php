@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 define('APP_NAME', 'SIM-PPM Prototype');
-define('BASE_URL', 'http://localhost/simppm'); // sesuaikan dengan environment Anda
+define('BASE_URL', 'http://localhost/sim-ppm'); // sesuaikan dengan environment Anda
 define('APP_ENV', 'local'); // local|production
 define('SSO_ENABLED', true);
 define('SSO_FAKE_SHARED_SECRET', 'dev-shared-secret'); // ganti di produksi

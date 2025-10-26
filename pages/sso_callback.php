@@ -1,9 +1,10 @@
 <?php
-require_once __DIR__ . '/../../config/config.php';
-require_once __DIR__ . '/../../config/db.php';
-require_once __DIR__ . '/../../lib/flash.php';
-require_once __DIR__ . '/../../lib/helpers.php';
-require_once __DIR__ . '/../../lib/audit.php';
+<?php
+require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/../lib/flash.php';
+require_once __DIR__ . '/../lib/helpers.php';
+require_once __DIR__ . '/../lib/audit.php';
 
 if (!SSO_ENABLED) {
     http_response_code(404);

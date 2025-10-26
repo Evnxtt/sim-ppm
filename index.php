@@ -264,10 +264,10 @@ switch ($page) {
         break;
 
     case 'sso_login':
-        require __DIR__ . '/pages/auth/sso_login.php';
+        require __DIR__ . '/pages/sso_login.php';
         break;
     case 'sso_callback':
-        require __DIR__ . '/pages/auth/sso_callback.php';
+        require __DIR__ . '/pages/sso_callback.php';
         break;
 
 

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 23, 2025 at 05:24 PM
+-- Generation Time: Oct 26, 2025 at 12:59 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -209,6 +209,14 @@ CREATE TABLE `audit_log` (
   `ip_addr` varchar(64) DEFAULT NULL,
   `ua` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `audit_log`
+--
+
+INSERT INTO `audit_log` (`id`, `occured_at`, `user_id`, `action`, `target_table`, `target_id`, `before_data`, `after_data`, `ip_addr`, `ua`) VALUES
+(1, '2025-10-24 06:24:49', 1, 'monev.upload_report', 'monev_laporan', 0, NULL, '{\"jenis\":null}', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36'),
+(2, '2025-10-24 06:24:49', 1, 'monev.upload_report', 'monev_laporan', 0, NULL, '{\"jenis\":null}', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36');
 
 -- --------------------------------------------------------
 
@@ -499,6 +507,13 @@ CREATE TABLE `monev_logbook` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `monev_logbook`
+--
+
+INSERT INTO `monev_logbook` (`id`, `proposal_id`, `tanggal`, `aktivitas`, `progres_persen`, `kendala`, `created_by`, `created_at`) VALUES
+(1, 1, '2025-10-24', 'Buat Database', 76.00, '-', 1, '2025-10-24 06:25:37');
+
 -- --------------------------------------------------------
 
 --
@@ -577,7 +592,7 @@ CREATE TABLE `pencairan` (
   `status` enum('draft','diajukan','disetujui','dicairkan','ditolak') NOT NULL DEFAULT 'draft',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `created_by` int(11) DEFAULT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `pencairan`
@@ -740,14 +755,17 @@ CREATE TABLE `proposal` (
   `created_by` int(11) DEFAULT NULL,
   `updated_by` int(11) DEFAULT NULL,
   `prodi_id` int(11) DEFAULT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `proposal`
 --
 
 INSERT INTO `proposal` (`id`, `kode`, `skema_hibah_id`, `dosen_ketua_id`, `judul`, `ringkasan`, `bidang`, `kata_kunci`, `tgl_usul`, `status`, `total_usulan`, `mitra_required`, `created_at`, `updated_at`, `created_by`, `updated_by`, `prodi_id`) VALUES
-(1, 'PEN-TR-001', 1, 2, 'Sistem Monitoring Kualitas Produk berbasis AI', 'Pengembangan sistem terapan untuk inspeksi kualitas di lini produksi menggunakan visi komputer.', 'AI-Manufaktur', 'AI,Visi Komputer,QC', '2025-02-01', 'selesai', 48000000.00, 1, '2025-10-19 13:57:14', '2025-10-19 13:57:14', 2, 1, NULL);
+(1, 'PEN-TR-001', 1, 2, 'Sistem Monitoring Kualitas Produk berbasis AI', 'Pengembangan sistem terapan untuk inspeksi kualitas di lini produksi menggunakan visi komputer.', 'AI-Manufaktur', 'AI,Visi Komputer,QC', '2025-02-01', 'selesai', 48000000.00, 1, '2025-10-19 13:57:14', '2025-10-19 13:57:14', 2, 1, NULL),
+(2, 'PEN-2025-002', 1, 1, 'Proposal Pembuatan UKM K3', 'uquidhqwudhqwdhjqwhdkjqwhuquidhqwudhqwdhjqwhdkjqwhuquidhqwudhqwdhjqwhdkjqwhuquidhqwudhqwdhjqwhdkjqwh', 'Al-Manufaktur', 'AI', '2025-10-24', 'submitted', 0.00, 0, '2025-10-24 05:56:28', '2025-10-24 06:19:48', 1, 1, NULL),
+(3, 'PEN-2025-003', 1, 1, 'Proposal Pembuatan UKM K3', 'Fatal error: Uncaught PDOException: SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near \'... FROM proposal p WHERE 1=1 ORDER BY p.id DESC\' at line 1 in C:\\xampp\\htdocs\\sim-ppm\\pages\\proposal\\edit.php:14 Stack trace: #0 C:\\xampp\\htdocs\\sim-ppm\\pages\\proposal\\edit.php(14): PDOStatement->execute(Array) #1 C:\\xampp\\htdocs\\sim-ppm\\index.php(85): require(\'C:\\\\xampp\\\\htdocs...\') #2 {main} thrown in C:\\xampp\\htdocs\\sim-ppm\\pages\\proposal\\edit.php on line 14', 'Al-Manufaktur', 'UKM', '2025-10-24', 'draft', 0.00, 0, '2025-10-24 05:59:45', NULL, 1, NULL, NULL),
+(4, 'PEN-2025-004', 1, 1, '1234153251312312', 'saddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddqwwqeewqeqweqw', 'Al-Manufaktur', 'UKM', '2025-10-24', 'draft', 0.00, 0, '2025-10-24 06:11:58', '2025-10-24 06:12:29', 1, 1, NULL);
 
 --
 -- Triggers `proposal`
@@ -812,7 +830,13 @@ CREATE TABLE `proposal_anggota` (
 INSERT INTO `proposal_anggota` (`id`, `proposal_id`, `user_id`, `peran`, `kontribusi_persen`, `pbl_tefa_flag`) VALUES
 (1, 1, 2, 'anggota_dosen', 60.00, 0),
 (2, 1, 3, 'anggota_dosen', 20.00, 0),
-(3, 1, 8, 'mahasiswa', 20.00, 1);
+(3, 1, 8, 'mahasiswa', 20.00, 1),
+(4, 2, 1, 'anggota_dosen', 60.00, 0),
+(5, 3, 1, 'anggota_dosen', 60.00, 0),
+(6, 3, 7, 'anggota_dosen', 2.00, 1),
+(7, 4, 1, 'anggota_dosen', 60.00, 0),
+(8, 2, 2, 'mahasiswa', 54.00, 0),
+(9, 2, 8, 'mahasiswa', 54.00, 0);
 
 --
 -- Triggers `proposal_anggota`
@@ -914,6 +938,14 @@ CREATE TABLE `proposal_rab_item` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `proposal_rab_item`
+--
+
+INSERT INTO `proposal_rab_item` (`id`, `proposal_id`, `kategori`, `uraian`, `jumlah`, `harga_satuan`, `created_at`) VALUES
+(1, 3, 'honor', '2', 1, 4000.00, '2025-10-24 06:04:13'),
+(2, 2, 'honor', 'bis', 1, 20000000.00, '2025-10-24 06:17:40');
+
 -- --------------------------------------------------------
 
 --
@@ -940,7 +972,11 @@ INSERT INTO `proposal_status_log` (`id`, `proposal_id`, `status`, `noted_by`, `n
 (4, 1, 'diterima', 1, '2025-10-19 13:57:14', 'Rapat pleno'),
 (5, 1, 'dikontrak', 1, '2025-10-19 13:57:14', 'Kontrak ditandatangani'),
 (6, 1, 'berjalan', 1, '2025-10-19 13:57:14', 'Mulai pelaksanaan'),
-(7, 1, 'selesai', 1, '2025-10-19 13:57:14', 'Laporan akhir diterima');
+(7, 1, 'selesai', 1, '2025-10-19 13:57:14', 'Laporan akhir diterima'),
+(8, 2, 'submitted', 1, '2025-10-24 06:18:53', 'Submit via prototipe'),
+(9, 2, 'submitted', 1, '2025-10-24 06:19:21', 'Submit via prototipe'),
+(10, 2, 'submitted', 1, '2025-10-24 06:19:46', 'Submit via prototipe'),
+(11, 2, 'submitted', 1, '2025-10-24 06:19:48', 'Submit via prototipe');
 
 -- --------------------------------------------------------
 
@@ -956,7 +992,7 @@ CREATE TABLE `rab_proposal` (
   `qty` decimal(10,2) NOT NULL DEFAULT 1.00,
   `harga_satuan` decimal(16,2) NOT NULL DEFAULT 0.00,
   `subtotal` decimal(16,2) GENERATED ALWAYS AS (`qty` * `harga_satuan`) STORED
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `rab_proposal`
@@ -1069,7 +1105,7 @@ CREATE TABLE `skema_hibah` (
   `max_anggota` tinyint(4) NOT NULL DEFAULT 5,
   `status` enum('aktif','nonaktif') NOT NULL DEFAULT 'aktif',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `skema_hibah`
@@ -1167,7 +1203,7 @@ CREATE TABLE `spj_item` (
   `harga_satuan` decimal(16,2) NOT NULL,
   `total` decimal(16,2) GENERATED ALWAYS AS (`qty` * `harga_satuan`) STORED,
   `bukti_uri` varchar(255) DEFAULT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `spj_item`
@@ -1734,7 +1770,7 @@ ALTER TABLE `user_sessions`
 -- AUTO_INCREMENT for table `audit_log`
 --
 ALTER TABLE `audit_log`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `dokumen`
@@ -1812,7 +1848,7 @@ ALTER TABLE `monev_laporan`
 -- AUTO_INCREMENT for table `monev_logbook`
 --
 ALTER TABLE `monev_logbook`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `notification_digest`
@@ -1836,7 +1872,7 @@ ALTER TABLE `notifikasi`
 -- AUTO_INCREMENT for table `pencairan`
 --
 ALTER TABLE `pencairan`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `penilaian`
@@ -1866,13 +1902,13 @@ ALTER TABLE `prodi`
 -- AUTO_INCREMENT for table `proposal`
 --
 ALTER TABLE `proposal`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `proposal_anggota`
 --
 ALTER TABLE `proposal_anggota`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `proposal_file`
@@ -1896,19 +1932,19 @@ ALTER TABLE `proposal_mitra`
 -- AUTO_INCREMENT for table `proposal_rab_item`
 --
 ALTER TABLE `proposal_rab_item`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `proposal_status_log`
 --
 ALTER TABLE `proposal_status_log`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `rab_proposal`
 --
 ALTER TABLE `rab_proposal`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `reviewer_kepakaran`
@@ -1926,7 +1962,7 @@ ALTER TABLE `roles`
 -- AUTO_INCREMENT for table `skema_hibah`
 --
 ALTER TABLE `skema_hibah`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `skema_kuota`
@@ -1950,7 +1986,7 @@ ALTER TABLE `spj`
 -- AUTO_INCREMENT for table `spj_item`
 --
 ALTER TABLE `spj_item`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `users`

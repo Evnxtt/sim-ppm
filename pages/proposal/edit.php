@@ -8,11 +8,7 @@ require_once __DIR__ . '/../../lib/scope.php';
 
 require_login();
 
-$sc = user_scope_clause($pdo, 'p');
-$sql = "SELECT ... FROM proposal p WHERE " . $sc['clause'] . " ORDER BY p.id DESC";
-$stmt = $pdo->prepare($sql);
-$stmt->execute($sc['params']);
-$rows = $stmt->fetchAll();
+// Query removed as it's not used in edit page
 
 $id = (int)($_GET['id'] ?? 0);
 $stmt = $pdo->prepare("SELECT * FROM proposal WHERE id=?");

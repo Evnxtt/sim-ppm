@@ -10,11 +10,7 @@ require_login();
 
 $me = $_SESSION['user'];
 
-$sc = user_scope_clause($pdo, 'p');
-$sql = "SELECT ... FROM proposal p WHERE " . $sc['clause'] . " ORDER BY p.id DESC";
-$stmt = $pdo->prepare($sql);
-$stmt->execute($sc['params']);
-$rows = $stmt->fetchAll();
+// Query removed as it's not used in create page
 
 // Skema aktif yang sedang "dibuka"
 $skema = $pdo->query("
