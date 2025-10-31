@@ -3,6 +3,7 @@ require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../config/db.php';
 require_once __DIR__ . '/../../lib/helpers.php';
 require_once __DIR__ . '/../../lib/flash.php';
+require_once __DIR__ . '/../../lib/csrf.php';
 
 require_login();
 require_any_role(['admin', 'manajer_skema', 'verifikator']);
@@ -61,9 +62,9 @@ include __DIR__ . '/../../partials/navbar.php';
                             <td><?= e($r['ketua']) ?></td>
                             <td><span class="badge text-bg-secondary"><?= e($r['status']) ?></span></td>
                             <td class="d-flex gap-1">
-                                <a class="btn btn-sm btn-outline-success" href="<?= e(BASE_URL) ?>/index.php?page=adm_do&id=<?= (int)$r['id'] ?>&act=lolos">Lolos Adm</a>
-                                <a class="btn btn-sm btn-outline-warning" href="<?= e(BASE_URL) ?>/index.php?page=adm_do&id=<?= (int)$r['id'] ?>&act=revisi">Revisi</a>
-                                <a class="btn btn-sm btn-outline-danger" href="<?= e(BASE_URL) ?>/index.php?page=adm_do&id=<?= (int)$r['id'] ?>&act=tolak">Tolak</a>
+                                <a class="btn btn-sm btn-outline-success" href="<?= e(BASE_URL) ?>/index.php?page=adm_do&id=<?= (int)$r['id'] ?>&act=lulus&csrf_token=<?= e(csrf_token()) ?>">Lolos Adm</a>
+                                <a class="btn btn-sm btn-outline-warning" href="<?= e(BASE_URL) ?>/index.php?page=adm_do&id=<?= (int)$r['id'] ?>&act=perbaikan&csrf_token=<?= e(csrf_token()) ?>">Revisi</a>
+                                <a class="btn btn-sm btn-outline-danger" href="<?= e(BASE_URL) ?>/index.php?page=adm_do&id=<?= (int)$r['id'] ?>&act=tolak&csrf_token=<?= e(csrf_token()) ?>">Tolak</a>
                                 <a class="btn btn-sm btn-outline-secondary" href="<?= e(BASE_URL) ?>/index.php?page=proposal_view&id=<?= (int)$r['id'] ?>">Detail</a>
                             </td>
                         </tr>

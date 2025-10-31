@@ -24,11 +24,11 @@ $aggKeu = $pdo->prepare("
   SELECT ky.tahun_anggaran AS tahun,
          COALESCE(SUM(k.nilai_kontrak),0) AS total_kontrak,
          COALESCE((
-            SELECT SUM(si.subtotal) FROM spj s
+            SELECT SUM(si.total) FROM spj s
             JOIN spj_item si ON si.spj_id=s.id
             WHERE s.kontrak_id IN (SELECT id FROM kontrak WHERE proposal_id IN (
               SELECT p.id FROM proposal p JOIN skema_hibah sh ON sh.id=p.skema_hibah_id JOIN kegiatan k2 ON k2.id=sh.kegiatan_id WHERE k2.tahun_anggaran=ky.tahun_anggaran
-            )) AND s.status IN ('diajukan','valid')
+            )) AND s.status_verifikasi IN ('submitted','verified')
          ),0) AS total_spj
   FROM kegiatan ky
   LEFT JOIN skema_hibah sh ON sh.kegiatan_id=ky.id

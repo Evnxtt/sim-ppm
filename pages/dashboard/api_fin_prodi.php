@@ -13,7 +13,7 @@ if ($year > 0) {
            COALESCE(SUM(k.nilai_kontrak),0) AS total_kontrak,
            COALESCE(SUM(CASE WHEN t.status='dicairkan' THEN t.nilai ELSE 0 END),0) AS total_cair,
            COALESCE((
-             SELECT SUM(si.subtotal) FROM spj s
+             SELECT SUM(si.total) FROM spj s
              JOIN spj_item si ON si.spj_id=s.id
              JOIN kontrak kk ON kk.id=s.kontrak_id
              JOIN proposal pp ON pp.id=kk.proposal_id
@@ -35,7 +35,7 @@ if ($year > 0) {
            COALESCE(SUM(k.nilai_kontrak),0) AS total_kontrak,
            COALESCE(SUM(CASE WHEN t.status='dicairkan' THEN t.nilai ELSE 0 END),0) AS total_cair,
            COALESCE((
-             SELECT SUM(si.subtotal) FROM spj s
+             SELECT SUM(si.total) FROM spj s
              JOIN spj_item si ON si.spj_id=s.id
              JOIN kontrak kk ON kk.id=s.kontrak_id
              JOIN proposal pp ON pp.id=kk.proposal_id

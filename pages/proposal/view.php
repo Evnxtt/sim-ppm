@@ -55,6 +55,7 @@ include __DIR__ . '/../../partials/navbar.php';
             <?php if (can_manage_proposal($p)): ?>
                 <a class="btn btn-sm btn-outline-primary" href="<?= e(BASE_URL) ?>/index.php?page=proposal_edit&id=<?= $pid ?>">Edit</a>
                 <a class="btn btn-sm btn-outline-success" href="<?= e(BASE_URL) ?>/index.php?page=proposal_submit&id=<?= $pid ?>">Submit</a>
+                <a class="btn btn-sm btn-outline-info" href="<?= e(BASE_URL) ?>/index.php?page=proposal_output_planned&id=<?= (int)$p['id'] ?>">Output Rencana</a>
                 <div class="d-flex gap-2">
                     <a class="btn btn-sm btn-outline-primary" href="<?= e(BASE_URL) ?>/index.php?page=proposal_rab&id=<?= (int)$p['id'] ?>">RAB</a>
                     <a class="btn btn-sm btn-outline-secondary" href="<?= e(BASE_URL) ?>/index.php?page=proposal_files&id=<?= (int)$p['id'] ?>">Lampiran</a>
@@ -220,6 +221,47 @@ include __DIR__ . '/../../partials/navbar.php';
                     if (!$logs): ?>
                         <tr>
                             <td colspan="4" class="text-muted">Belum ada</td>
+                        </tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+
+        <h6>Output Rencana</h6>
+        <div class="table-responsive mb-3">
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>Kanal</th>
+                        <th>Judul</th>
+                        <th>Level Mutu</th>
+                        <th>Tanggal</th>
+                        <th>Link Bukti</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php 
+                    $stmt = $pdo->prepare("SELECT * FROM luaran_proposal WHERE proposal_id=? ORDER BY created_at DESC");
+                    $stmt->execute([$pid]);
+                    $outputs = $stmt->fetchAll();
+                    foreach ($outputs as $o): ?>
+                        <tr>
+                            <td><?= e(ucwords(str_replace('_', ' ', $o['kanal']))) ?></td>
+                            <td><?= e($o['judul']) ?></td>
+                            <td><?= e($o['level_mutu'] ?: '-') ?></td>
+                            <td><?= e($o['tanggal']) ?></td>
+                            <td>
+                                <?php if ($o['link_bukti']): ?>
+                                    <a href="<?= e($o['link_bukti']) ?>" target="_blank" class="btn btn-sm btn-outline-primary">Lihat</a>
+                                <?php else: ?>
+                                    -
+                                <?php endif; ?>
+                            </td>
+                        </tr>
+                    <?php endforeach;
+                    if (!$outputs): ?>
+                        <tr>
+                            <td colspan="5" class="text-muted">Belum ada output direncanakan</td>
                         </tr>
                     <?php endif; ?>
                 </tbody>

@@ -42,7 +42,7 @@ if ((int)$spj['termin_id'] > 0) {
     $nilai_termin = (float)$ter->fetchColumn();
 
     $sumTermin = $pdo->prepare("
-    SELECT COALESCE(SUM(si.subtotal),0)
+    SELECT COALESCE(SUM(si.total),0)
     FROM spj s JOIN spj_item si ON si.spj_id=s.id
     WHERE s.kontrak_id=? AND s.termin_id=? AND s.id<>?
   ");
@@ -82,7 +82,7 @@ if (is_post()) {
     }
 
     if ($action === 'submit_spj' && !$errors) {
-        $pdo->prepare("UPDATE spj SET status='diajukan' WHERE id=? AND status='draft'")->execute([$id]);
+        $pdo->prepare("UPDATE spj SET status_verifikasi='submitted' WHERE id=? AND status_verifikasi='draft'")->execute([$id]);
         flash_set('app', 'SPJ diajukan ke Keuangan', 'success');
         redirect('index.php?page=spj_detail&id=' . $id);
     }
@@ -104,9 +104,9 @@ include __DIR__ . '/../../partials/navbar.php';
                 <ul class="mb-0"><?php foreach ($errors as $e) echo '<li>' . e($e) . '</li>'; ?></ul>
             </div><?php endif; ?>
 
-        <div class="mb-2"><strong>Status:</strong> <span class="badge text-bg-secondary"><?= e($spj['status']) ?></span></div>
+        <div class="mb-2"><strong>Status:</strong> <span class="badge text-bg-secondary"><?= e($spj['status_verifikasi']) ?></span></div>
 
-        <?php if ($spj['status'] === 'draft'): ?>
+        <?php if ($spj['status_verifikasi'] === 'draft'): ?>
             <form class="row g-3 align-items-end mb-3" method="post">
                 <?= csrf_field() ?>
                 <input type="hidden" name="action" value="add_item">
@@ -153,14 +153,14 @@ include __DIR__ . '/../../partials/navbar.php';
                 <tbody>
                     <?php $sum = 0;
                     foreach ($items as $i => $it) {
-                        $sum += (float)$it['subtotal']; ?>
+                        $sum += (float)$it['total']; ?>
                         <tr>
                             <td><?= $i + 1 ?></td>
                             <td><?= e($it['tanggal']) ?></td>
                             <td><?= e($it['deskripsi']) ?></td>
                             <td><?= (int)$it['jumlah'] ?></td>
                             <td><?= currency_idr((float)$it['harga_satuan']) ?></td>
-                            <td class="fw-semibold"><?= currency_idr((float)$it['subtotal']) ?></td>
+                            <td class="fw-semibold"><?= currency_idr((float)$it['total']) ?></td>
                             <td><?= $it['bukti_url'] ? '<a target="_blank" href="' . e($it['bukti_url']) . '">Lihat</a>' : '-' ?></td>
                         </tr>
                     <?php }

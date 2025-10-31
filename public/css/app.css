@@ -1,3 +1,29 @@
 /* public/css/app.css */
 body { font-size: 0.95rem; }
 .table td { vertical-align: middle; }
+
+/* Notification dropdown improvements */
+.dropdown-item.small .fw-semibold {
+    font-size: 0.9rem;
+    margin-bottom: 0.1rem;
+}
+
+.dropdown-item.small .text-muted {
+    font-size: 0.8rem;
+    white-space: normal;
+    line-height: 1.3;
+}
+
+.navbar-nav .nav-link.position-relative {
+    padding-right: 1rem;
+    padding-left: 1rem;
+}
+
+.navbar-nav .nav-link.position-relative .fas.fa-bell {
+    font-size: 1.2rem;
+}
+
+.navbar-nav .nav-link.position-relative .badge {
+    font-size: 0.6rem;
+    padding: 0.25em 0.4em;
+}

@@ -182,6 +182,23 @@ switch ($page) {
         require __DIR__ . '/pages/luaran/verify.php';
         break;
 
+    // USERS & ROLES
+    case 'users_index':
+        require __DIR__ . '/pages/users/index.php';
+        break;
+    case 'users_create':
+        require __DIR__ . '/pages/users/create.php';
+        break;
+    case 'users_update':
+        require __DIR__ . '/pages/users/update.php';
+        break;
+    case 'users_roles_update':
+        require __DIR__ . '/pages/users/roles_update.php';
+        break;
+    case 'users_toggle':
+        require __DIR__ . '/pages/users/toggle.php';
+        break;
+
     case 'dashboard_api':
         require __DIR__ . '/pages/dashboard/api.php';
         break;
