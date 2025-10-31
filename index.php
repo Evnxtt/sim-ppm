@@ -99,6 +99,9 @@ switch ($page) {
     case 'proposal_view':
         require __DIR__ . '/pages/proposal/view.php';
         break;     // detail + status log
+    case 'proposal_output_planned':
+        require __DIR__ . '/pages/proposal/output_planned.php';
+        break;     // planned outputs
 
     // Verifikasi Administrasi
     case 'adm_verifikasi':
@@ -211,10 +214,10 @@ switch ($page) {
         break;
 
     case 'tpl_kontrak':
-        require __DIR__ . '/pages/templates/kontrak.php';
+        require __DIR__ . '/pages/template/kontrak.php';
         break;
     case 'tpl_spj':
-        require __DIR__ . '/pages/templates/spj_ringkas.php';
+        require __DIR__ . '/pages/template/spj_ringkas.php';
         break;
 
     case 'export_proposal_csv':

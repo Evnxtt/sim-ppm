@@ -61,7 +61,7 @@ include __DIR__ . '/../../partials/navbar.php';
                     <a class="btn btn-sm btn-outline-secondary" href="<?= e(BASE_URL) ?>/index.php?page=proposal_files&id=<?= (int)$p['id'] ?>">Lampiran</a>
                     <a class="btn btn-sm btn-outline-danger" href="<?= e(BASE_URL) ?>/index.php?page=plag_list&proposal_id=<?= (int)$p['id'] ?>">Cek Plagiarisme</a>
                     <?php if (has_role('verifikator', 'admin', 'manajer_skema')): ?>
-                        <a class="btn btn-sm btn-outline-success" href="<?= e(BASE_URL) ?>/index.php?page=rev_assign&proposal_id=<?= (int)$p['id'] ?>">Assign Reviewer</a>
+                        <a class="btn btn-sm btn-outline-success" href="<?= e(BASE_URL) ?>/index.php?page=rev_assign&id=<?= (int)$p['id'] ?>">Assign Reviewer</a>
                     <?php endif; ?>
                 </div>
             <?php endif; ?>

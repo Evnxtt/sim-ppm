@@ -3,18 +3,20 @@ require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../config/db.php';
 require_once __DIR__ . '/../../lib/helpers.php';
 require_once __DIR__ . '/../../lib/flash.php';
+require_once __DIR__ . '/../../lib/scope.php';
 
 require_login();
 require_any_role(['admin', 'manajer_skema', 'verifikator']);
 
 $q = trim($_GET['q'] ?? '');
-$params = [];
+$scope = user_scope_clause($pdo, 'p');
+$params = $scope['params'];
 $sql = "SELECT p.id, p.kode, p.judul, p.kata_kunci, p.status, s.nama_skema, k.tahun_anggaran,
         (SELECT COUNT(*) FROM penugasan_reviewer rp WHERE rp.proposal_id=p.id) AS jml_tugas
         FROM proposal p
-        JOIN skema_hibah s ON s.id=p.skema_hibah_id
-        JOIN kegiatan k ON k.id=s.kegiatan_id
-        WHERE p.status IN ('lolos_adm','dinilai')";
+        LEFT JOIN skema_hibah s ON s.id=p.skema_hibah_id
+        LEFT JOIN kegiatan k ON k.id=s.kegiatan_id
+        WHERE p.status IN ('lolos_adm','dinilai') AND {$scope['clause']}";
 if ($q !== '') {
     $sql .= " AND (p.kode LIKE :kw OR p.judul LIKE :kw OR p.kata_kunci LIKE :kw)";
     $params[':kw'] = "%{$q}%";
@@ -65,7 +67,7 @@ include __DIR__ . '/../../partials/navbar.php';
                             <td><?= $i + 1 ?></td>
                             <td><?= e($r['kode']) ?></td>
                             <td style="max-width:500px"><?= e($r['judul']) ?></td>
-                            <td><?= e($r['nama_skema']) ?> (<?= e((string)$r['tahun_anggaran']) ?>)</td>
+                            <td><?= e($r['nama_skema'] ?? 'Skema Tidak Ditemukan') ?> (<?= e((string)($r['tahun_anggaran'] ?? 'N/A')) ?>)</td>
                             <td><span class="badge text-bg-secondary"><?= e($r['status']) ?></span></td>
                             <td><?= (int)$r['jml_tugas'] ?></td>
                             <td>

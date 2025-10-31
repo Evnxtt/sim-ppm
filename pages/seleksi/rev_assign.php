@@ -9,24 +9,21 @@ require_once __DIR__ . '/../../lib/notify.php';
 require_login();
 require_any_role(['admin', 'manajer_skema', 'verifikator']);
 
-$rvInfo = $pdo->prepare("SELECT nama_lengkap,email FROM users WHERE id=?");
-$rvInfo->execute([$rid]);
-$rvI = $rvInfo->fetch();
-notify_user($pdo, $rid, "Penugasan Review", "Anda ditugaskan mereview proposal " . $prop['kode'], BASE_URL . "/index.php?page=rev_nilai&assign_id=" . $pdo->lastInsertId());
-queue_email($pdo, $rvI['email'], "[PPM] Penugasan Review", "Anda ditugaskan mereview: " . $prop['kode']);
-// ketua
-$ketua = $pdo->prepare("SELECT u.id uid FROM proposal p JOIN users u ON u.id=p.dosen_ketua_id WHERE p.id=?");
-$ketua->execute([$pid]);
-$k = $ketua->fetch();
-notify_user($pdo, (int)$k['uid'], "Reviewer Ditugaskan", "Reviewer telah ditugaskan untuk proposal Anda.", BASE_URL . "/index.php?page=proposal_view&id=" . $pid);
-
-
 $pid = (int)($_GET['id'] ?? 0);
-$p = $pdo->prepare("SELECT p.*, s.nama_skema FROM proposal p JOIN skema_hibah s ON s.id=p.skema_hibah_id WHERE p.id=?");
+$p = $pdo->prepare("SELECT p.*, s.nama_skema FROM proposal p LEFT JOIN skema_hibah s ON s.id=p.skema_hibah_id WHERE p.id=?");
 $p->execute([$pid]);
 $prop = $p->fetch();
 if (!$prop) {
-    flash_set('app', 'Proposal tidak ditemukan', 'warning');
+    // Let's also check if the proposal exists at all, regardless of joins
+    $checkStmt = $pdo->prepare("SELECT id, kode, status FROM proposal WHERE id=?");
+    $checkStmt->execute([$pid]);
+    $checkProp = $checkStmt->fetch();
+    
+    if ($checkProp) {
+        flash_set('app', 'Proposal tidak dapat diakses saat ini (status: ' . $checkProp['status'] . ')', 'warning');
+    } else {
+        flash_set('app', 'Proposal tidak ditemukan', 'warning');
+    }
     redirect('index.php?page=rev_penugasan');
 }
 
@@ -52,7 +49,7 @@ $rv = $pdo->query("SELECT u.id, u.nama_lengkap, u.email
                    ORDER BY u.nama_lengkap")->fetchAll();
 
 // penugasan existing
-$pen = $pdo->prepare("SELECT rp.id, u.nama_lengkap, u.email, rp.status
+$pen = $pdo->prepare("SELECT rp.id, u.nama_lengkap, u.email
                       FROM penugasan_reviewer rp JOIN users u ON u.id=rp.reviewer_id
                       WHERE rp.proposal_id=? ORDER BY rp.id");
 $pen->execute([$pid]);
@@ -70,6 +67,22 @@ if (is_post()) {
             try {
                 $stmt = $pdo->prepare("INSERT INTO penugasan_reviewer (proposal_id, reviewer_id, assigned_by) VALUES (?,?,?)");
                 $stmt->execute([$pid, $rid, $_SESSION['user']['id']]);
+                
+                // Get reviewer info for notification
+                $rvInfo = $pdo->prepare("SELECT nama_lengkap,email FROM users WHERE id=?");
+                $rvInfo->execute([$rid]);
+                $rvI = $rvInfo->fetch();
+                
+                // Notify reviewer
+                notify_user($pdo, $rid, "Penugasan Review", "Anda ditugaskan mereview proposal " . $prop['kode'], BASE_URL . "/index.php?page=rev_nilai&assign_id=" . $pdo->lastInsertId());
+                queue_email($pdo, $rvI['email'], "[PPM] Penugasan Review", "Anda ditugaskan mereview: " . $prop['kode']);
+                
+                // Notify ketua
+                $ketua = $pdo->prepare("SELECT u.id uid FROM proposal p JOIN users u ON u.id=p.dosen_ketua_id WHERE p.id=?");
+                $ketua->execute([$pid]);
+                $k = $ketua->fetch();
+                notify_user($pdo, (int)$k['uid'], "Reviewer Ditugaskan", "Reviewer telah ditugaskan untuk proposal Anda.", BASE_URL . "/index.php?page=proposal_view&id=" . $pid);
+                
                 flash_set('app', 'Reviewer ditugaskan', 'success');
                 redirect('index.php?page=rev_assign&id=' . $pid);
             } catch (Throwable $e) {
@@ -80,7 +93,7 @@ if (is_post()) {
 
     if ($action === 'del' && !$errors) {
         $id = (int)($_POST['id'] ?? 0);
-        $pdo->prepare("DELETE FROM penugasan_reviewer WHERE id=? AND proposal_id=? AND status='assigned'")
+        $pdo->prepare("DELETE FROM penugasan_reviewer WHERE id=? AND proposal_id=?")
             ->execute([$id, $pid]);
         flash_set('app', 'Penugasan dihapus (jika belum dinilai)', 'success');
         redirect('index.php?page=rev_assign&id=' . $pid);
@@ -92,7 +105,7 @@ include __DIR__ . '/../../partials/navbar.php';
 ?>
 <div class="card shadow-sm">
     <div class="card-header bg-white">
-        <h6 class="mb-0">Assign Reviewer — <?= e($prop['kode']) ?> (<?= e($prop['nama_skema']) ?>)</h6>
+        <h6 class="mb-0">Assign Reviewer — <?= e($prop['kode']) ?> (<?= e($prop['nama_skema'] ?? 'Skema Tidak Ditemukan') ?>)</h6>
     </div>
     <div class="card-body">
         <?php if ($f = flash_get('app')): ?><div class="alert alert-<?= e($f['type']) ?>"><?= e($f['message']) ?></div><?php endif; ?>
@@ -163,7 +176,7 @@ include __DIR__ . '/../../partials/navbar.php';
                             <td><?= $i + 1 ?></td>
                             <td><?= e($a['nama_lengkap']) ?></td>
                             <td><?= e($a['email']) ?></td>
-                            <td><span class="badge text-bg-secondary"><?= e($a['status']) ?></span></td>
+                            <td><span class="badge text-bg-primary">Assigned</span></td>
                             <td>
                                 <form method="post" class="d-inline" onsubmit="return confirm('Hapus penugasan?')">
                                     <?= csrf_field() ?>

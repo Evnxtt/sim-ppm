@@ -45,6 +45,16 @@ if (is_post()) {
         if (!in_array($peran, ['anggota_dosen', 'mahasiswa', 'mitra'], true)) $errors[] = 'Peran tidak valid.';
         if ($kontribusi < 0 || $kontribusi > 100) $errors[] = 'Kontribusi 0–100.';
 
+        // Calculate current total kontribusi to ensure it doesn't exceed 100%
+        $currentTotalStmt = $pdo->prepare("SELECT COALESCE(SUM(kontribusi_persen), 0) as total FROM proposal_anggota WHERE proposal_id=?");
+        $currentTotalStmt->execute([$pid]);
+        $currentTotal = (float)$currentTotalStmt->fetchColumn();
+        $newTotal = $currentTotal + $kontribusi;
+        
+        if ($newTotal > 100) {
+            $errors[] = "Total kontribusi melebihi 100%. Jumlah kontribusi saat ini: {$currentTotal}%, tambahan kontribusi: {$kontribusi}%, total: {$newTotal}%.";
+        }
+
         if (!$errors) {
             try {
                 $stmt = $pdo->prepare("INSERT INTO proposal_anggota (proposal_id,user_id,peran,kontribusi_persen,pbl_tefa_flag) VALUES (?,?,?,?,?)");
