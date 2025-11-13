@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible"/>
+  <meta content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0" name="viewport"/>
+  <title>
+   SIM-PPM - Verifikasi Administrasi
+  </title>
+  <link href="assets/css/siqtheme.css" rel="stylesheet"/>
+  <link href="assets/img/apple-icon.png" rel="apple-touch-icon" sizes="76x76"/>
+  <link href="assets/img/favicon.png" rel="icon" sizes="96x96" type="image/png"/>
+  <link href="assets/css/pages/dashboard1.css" rel="stylesheet"/>
+  <style>
+   .logo-subtitle {
+     font-size: 10px;
+     color: #94a3b8;
+     margin-top: 2px;
+     display: block;
+     text-align: left;
+     line-height: 1.2;
+   }
+   .action-buttons {
+     display: flex;
+     gap: 5px;
+     flex-wrap: wrap;
+   }
+   .btn-sm {
+     margin-bottom: 2px;
+   }
+  </style>
+ </head>
+ <body class="theme-dark">
+  <div class="grid-wrapper sidebar-bg bg1">
+   <div class="header">
+    <div class="header-bar">
+     <div class="brand">
+      <a class="logo" href="index.html">
+       <span class="text-carolina">SIM-PPM</span>
+       <div class="logo-subtitle">
+        Sistem Informasi Manajemen Penelitian &amp; Pengabdian Masyarakat
+       </div>
+      </a>
+      <a class="logo-sm text-carolina" href="index.html" style="display: none;">
+       siQ
+      </a>
+     </div>
+     <div class="btn-toggle">
+      <a class="slide-sidebar-btn" href="#" style="display: none;">
+       <i class="ti-menu">
+       </i>
+      </a>
+     </div>
+     <div class="navigation d-flex">
+      <form action="#" class="navbar-search" method="post" role="search">
+       <div class="input-group">
+        <div class="input-group-prepend">
+         <div class="input-group-text">
+          <i class="ti-search">
+          </i>
+         </div>
+        </div>
+        <input class="form-control" id="top-search" name="top-search" placeholder="Search for keywords"/>
+       </div>
+      </form>
+      <div class="navbar-menu d-flex">
+       <div class="menu-item">
+        <a class="btn" data-toggle="dropdown" href="#">
+         <i class="ti-bell">
+         </i>
+         <span class="badge badge-pill badge-danger">
+          3
+         </span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-right dropdown-alert">
+         <li class="dropdown-header text-center">
+          <a href="#">
+           <i class="ti-comment-alt">
+           </i>
+           View All Alerts
+           <i class="ti-angle-right">
+           </i>
+          </a>
+         </li>
+         <li>
+          <a href="#">
+           <i class="fa fa-user">
+           </i>
+           New user registered
+           <span>
+            Just now
+           </span>
+          </a>
+         </li>
+         <li>
+          <a href="#">
+           <i class="fa fa-calendar-plus-o">
+           </i>
+           New event created
+           <span>
+            5 min ago
+           </span>
+          </a>
+         </li>
+         <li>
+          <a href="#">
+           <i class="fa fa-area-chart">
+           </i>
+           Report ready to download
+           <span>
+            1 day ago
+           </span>
+          </a>
+         </li>
+         <li>
+          <a href="#">
+           <i class="fa fa-bank">
+           </i>
+           Bill payment reminder
+           <span>
+            1 day ago
+           </span>
+          </a>
+         </li>
+         <li>
+          <a href="#">
+           <i class="fa fa-clock-o">
+           </i>
+           Staff meeting
+           <span>
+            3 days ago
+           </span>
+          </a>
+         </li>
+        </ul>
+       </div>
+       <div class="menu-item">
+        <a class="btn" data-toggle="dropdown" href="#">
+         <i class="ti-email">
+         </i>
+         <span class="badge badge-pill badge-success">
+          7
+         </span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-right dropdown-message">
+         <li class="dropdown-header text-center">
+          <a href="#">
+           <i class="ti-comments">
+           </i>
+           View All Messages
+           <i class="ti-angle-right">
+           </i>
+          </a>
+         </li>
+         <li>
+          <img src="assets/img/profile/profile-04.jpg"/>
+          <div class="message-row">
+           <small>
+            24h ago
+           </small>
+           <a href="#">
+            <span class="message-user">
+             Pear Appleton
+            </span>
+            <br/>
+            Staff meeting on Tuesday at 4PM, remember to set date
+           </a>
+          </div>
+         </li>
+         <li>
+          <img src="assets/img/profile/profile-07.jpg"/>
+          <div class="message-row">
+           <small>
+            2h ago
+           </small>
+           <a href="#">
+            <span class="message-user">
+             siQuang Humbleman
+            </span>
+            <br/>
+            RE: Remember to generate PNL for October
+           </a>
+          </div>
+         </li>
+         <li>
+          <img src="assets/img/profile/profile-06.jpg"/>
+          <div class="message-row">
+           <small>
+            3d ago
+           </small>
+           <a href="#">
+            <span class="message-user">
+             Lemony Tang
+            </span>
+            <br/>
+            Appointment with lawyer, better call Saul!
+           </a>
+          </div>
+         </li>
+         <li>
+          <img src="assets/img/profile/profile-07.jpg"/>
+          <div class="message-row">
+           <small>
+            4d ago
+           </small>
+           <a href="#">
+            <span class="message-user">
+             siQuang Humbleman
+            </span>
+            <br/>
+            Theme designed by siQuang for siQthemes
+           </a>
+          </div>
+         </li>
+        </ul>
+       </div>
+       <div class="menu-item">
+        <a class="btn right-sidebar-toggle" href="#">
+         <i class="ti-user">
+         </i>
+        </a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="sidebar" id="sidebar">
+    <div class="sidebar-content">
+     <div class="sidebar-menu">
+      <ul>
+       <li class="header-menu">
+        Navigation
+       </li>
+       <li class="">
+        <a href="index.html">
+         <i class="ti-dashboard">
+         </i>
+         <span class="menu-text">
+          Dashboard
+         </span>
+        </a>
+       </li>
+       <li class="maincat">
+        <a href="#">
+         <i class="ti-agenda">
+         </i>
+         <span class="menu-text">
+          Master Data
+         </span>
+        </a>
+        <div class="subcat">
+         <ul>
+          <li>
+           <a href="data_master.html">
+            Data Master
+           </a>
+          </li>
+          <li>
+           <a href="jurusan.html">
+            Jurusan
+           </a>
+          </li>
+          <li>
+           <a href="prodi.html">
+            Prodi
+           </a>
+          </li>
+          <li>
+           <a href="user_and_roles.html">
+            Users &amp; Roles
+           </a>
+          </li>
+         </ul>
+        </div>
+       </li>
+       <li class="maincat">
+        <a href="#">
+         <i class="ti-package">
+         </i>
+         <span class="menu-text">
+          PPM
+         </span>
+        </a>
+        <div class="subcat">
+         <ul>
+          <li>
+           <a href="kegiatan_ppm.html">
+            Kegiatan
+           </a>
+          </li>
+          <li>
+           <a href="skema_hibah.html">
+            Skema
+           </a>
+          </li>
+          <li>
+           <a href="proposal.html">
+            Proposal
+           </a>
+          </li>
+         </ul>
+        </div>
+       </li>
+       <li class="maincat active">
+        <a href="#">
+         <i class="ti-clipboard">
+         </i>
+         <span class="menu-text">
+          Seleksi
+         </span>
+        </a>
+        <div class="subcat">
+         <ul>
+          <li class="active">
+           <a href="verifikasi_administrasi.html">
+            Verifikasi Administrasi
+           </a>
+          </li>
+          <li>
+           <a href="javascript:;">
+            Penugasan Reviewer
+           </a>
+          </li>
+          <li>
+           <a href="javascript:;">
+            Penilaian Reviewer
+           </a>
+          </li>
+          <li>
+           <a href="javascript:;">
+            Keputusan Pleno
+           </a>
+          </li>
+         </ul>
+        </div>
+       </li>
+       <li class="maincat">
+        <a href="#">
+         <i class="ti-files">
+         </i>
+         <span class="menu-text">
+          Pelaksanaan
+         </span>
+        </a>
+        <div class="subcat">
+         <ul>
+          <li>
+           <a href="javascript:;">
+            Kontrak &amp; Termin
+           </a>
+          </li>
+          <li>
+           <a href="javascript:;">
+            SPJ
+           </a>
+          </li>
+          <li>
+           <a href="javascript:;">
+            Monev
+           </a>
+          </li>
+          <li>
+           <a href="javascript:;">
+            Luaran
+           </a>
+          </li>
+         </ul>
+        </div>
+       </li>
+      </ul>
+     </div>
+    </div>
+   </div>
+   
+   <div class="main">
+    <div class="row">
+     <div class="col">
+      <ol class="breadcrumb">
+       <li class="breadcrumb-item">
+        <a href="index.html">
+         <i class="ti-home">
+         </i>
+         Dashboard
+        </a>
+       </li>
+       <li class="breadcrumb-item">
+        <a href="javascript:;">
+         Seleksi
+        </a>
+       </li>
+       <li class="breadcrumb-item active">
+        Verifikasi Administrasi
+       </li>
+      </ol>
+     </div>
+    </div>
+    
+    <div class="row">
+     <div class="col-md-12">
+      <div class="card mb-3">
+       <div class="card-header d-flex justify-content-between align-items-center">
+        <div class="caption">
+         <i class="ti-clipboard"></i>
+         Verifikasi Administrasi
+        </div>
+        <div class="d-flex">
+         <div class="input-group input-group-sm me-2">
+          <input type="text" class="form-control" placeholder="Cari...">
+          <div class="input-group-append">
+           <button class="btn btn-primary text-white" type="button">
+            <i class="ti-search"></i> Cari
+           </button>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="card-body">
+        <div class="table-responsive">
+         <table class="table table-bordered table-hover">
+          <thead class="thead-dark">
+           <tr>
+            <th scope="col">#</th>
+            <th scope="col">Kode</th>
+            <th scope="col">Judul</th>
+            <th scope="col">Skema (TA)</th>
+            <th scope="col">Ketua</th>
+            <th scope="col">Status</th>
+            <th scope="col">Aksi</th>
+           </tr>
+          </thead>
+          <tbody>
+           <tr>
+            <th scope="row">1</th>
+            <td>PEN-2025-002</td>
+            <td>Proposal Pembuatan UKM K3</td>
+            <td>Penelitian Terapan Unggulan (2025)</td>
+            <td>Admin P3M</td>
+            <td><span class="badge bg-success">submitted</span></td>
+            <td class="action-buttons">
+  <div class="d-flex" style="gap: 8px;">
+    <button class="btn btn-sm btn-outline-success" onclick="setStatus('PEN-2025-002', 'lolos_adm')">Lolos Adm</button>
+    <button class="btn btn-sm btn-outline-warning" onclick="setStatus('PEN-2025-002', 'revisi')">Revisi</button>
+    <button class="btn btn-sm btn-outline-danger" onclick="setStatus('PEN-2025-002', 'ditolak')">Tolak</button>
+    <button class="btn btn-sm btn-outline-secondary" onclick="viewDetail('PEN-2025-002')">Detail</button>
+  </div>
+</td>
+           </tr>
+          </tbody>
+         </table>
+        </div>
+        <nav aria-label="Page navigation">
+         <ul class="pagination justify-content-end">
+          <li class="page-item disabled">
+           <a class="page-link" href="#" tabindex="-1">Previous</a>
+          </li>
+          <li class="page-item active">
+           <a class="page-link" href="#">1</a>
+          </li>
+          <li class="page-item">
+           <a class="page-link" href="#">2</a>
+          </li>
+          <li class="page-item">
+           <a class="page-link" href="#">3</a>
+          </li>
+          <li class="page-item">
+           <a class="page-link" href="#">Next</a>
+          </li>
+         </ul>
+        </nav>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   
+   <div class="footer">
+    <p class="text-center mt-3">
+     Copyright © 2019-2025 SIM-PPM. All rights reserved.
+    </p>
+   </div>
+   
+   <div id="sidebar-right">
+    <div class="sidebar-right-container">
+     <ul class="nav nav-tabs">
+      <li class="nav-item">
+       <a class="nav-link active" data-toggle="tab" href="#tab-1">
+        Profile
+       </a>
+      </li>
+      <li>
+       <a class="nav-link" data-toggle="tab" href="#tab-2">
+        Settings
+       </a>
+      </li>
+      <li>
+       <a class="nav-link" data-toggle="tab" href="#tab-3">
+        Help
+       </a>
+      </li>
+     </ul>
+     <div class="tab-content">
+      <div class="tab-pane show active" id="tab-1">
+       <div class="pane-header">
+        <h3>
+         <i class="ti-user">
+         </i>
+         User Panel
+        </h3>
+        <i class="fa fa-circle text-success">
+        </i>
+        <span class="profile-user">
+         Admin P3M
+        </span>
+        <span class="float-right">
+         <a class="text-carolina" href="pg_login.html">
+          Log-Out
+         </a>
+        </span>
+       </div>
+       <div class="pane-body">
+        <div class="card bg-transparent mb-3">
+         <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+           <h5 class="mb-3">
+            My Theme
+           </h5>
+           <div class="btn-group mb-2">
+            <button class="btn switch-theme btn-light" id="theme-default" type="button">
+             Light
+            </button>
+            <button class="btn switch-theme btn-dark" id="theme-dark" type="button">
+             Dark
+            </button>
+            <button class="btn switch-theme btn-primary" id="theme-blue" type="button">
+             Blue
+            </button>
+           </div>
+          </li>
+          <li class="list-group-item">
+           <h5 class="mb-3">
+            My Profile
+           </h5>
+           <form class="form-update-profile">
+            <div class="form-group row">
+             <label class="col-form-label col-md-4">
+              Firstname:
+             </label>
+             <div class="col">
+              <input class="form-control-plaintext" name="first_name" value="Admin"/>
+             </div>
+            </div>
+            <div class="form-group row">
+             <label class="col-form-label col-md-4">
+              Lastname:
+             </label>
+             <div class="col">
+              <input class="form-control-plaintext" name="last_name" value="P3M"/>
+             </div>
+            </div>
+            <div class="form-group row">
+             <label class="col-form-label col-md-4">
+              Email:
+             </label>
+             <div class="col">
+              <input class="form-control-plaintext" name="email" value="admin@simppm.test"/>
+             </div>
+            </div>
+            <div class="form-group row">
+             <label class="col-form-label col-md-4">
+              Username:
+             </label>
+             <div class="col">
+              <input class="form-control-plaintext" name="username" value="adminp3m"/>
+             </div>
+            </div>
+            <div class="form-group row">
+             <label class="col-form-label col-md-4">
+              Password:
+             </label>
+             <div class="col">
+              <input class="form-control-plaintext" name="password" type="password" value="123456789"/>
+             </div>
+            </div>
+            <div class="col offset-md-4 pl-2">
+             <button class="btn btn-sm btn-primary" type="submit">
+              Update
+             </button>
+            </div>
+           </form>
+          </li>
+          <li class="list-group-item">
+           <h5 class="mb-3">
+            Messages
+            <span class="badge badge-pill badge-info pull-right">
+             4
+            </span>
+           </h5>
+           <div class="message-group d-flex flex-row mb-3">
+            <a href="#">
+             <img alt="image" class="rounded" src="assets/img/profile/profile-01.jpg"/>
+            </a>
+            <div class="message-item">
+             <small class="text-carolina">
+              Today 3:30 pm
+             </small>
+             <br/>
+             Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+            </div>
+           </div>
+           <div class="message-group d-flex flex-row mb-3">
+            <a href="#">
+             <img alt="image" class="rounded" src="assets/img/profile/profile-03.jpg"/>
+            </a>
+            <div class="message-item">
+             <small class="text-carolina">
+              Today 12:45 pm
+             </small>
+             <br/>
+             Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip aute irure dolor in.
+            </div>
+           </div>
+           <div class="message-group d-flex flex-row mb-3">
+            <a href="#">
+             <img alt="image" class="rounded" src="assets/img/profile/profile-02.jpg"/>
+            </a>
+            <div class="message-item">
+             <small class="text-carolina">
+              Yesterday 5:20 pm
+             </small>
+             <br/>
+             Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+            </div>
+           </div>
+           <div class="message-group d-flex flex-row">
+            <a href="#">
+             <img alt="image" class="rounded" src="assets/img/profile/profile-05.jpg"/>
+            </a>
+            <div class="message-item">
+             <small class="text-carolina">
+              Tuesday 2:20 pm
+             </small>
+             <br/>
+             Sunt in culpa qui officia deserunt mollit anim est laborum voluptate.
+            </div>
+           </div>
+          </li>
+          <li class="list-group-item">
+           <h5>
+            Upcoming Events
+           </h5>
+           <p class="card-text">
+            for Monday - February 25, 2019
+           </p>
+           <div class="profile-calendar">
+            <table class="table table-bordered table-hover table-sm">
+             <thead class="thead-light">
+              <tr>
+               <th scope="col">
+                Schedule
+               </th>
+               <th scope="col">
+                Events
+               </th>
+              </tr>
+             </thead>
+             <tbody>
+              <tr>
+               <td>
+                All-day
+               </td>
+               <td>
+                <i class="fa fa-circle text-info">
+                </i>
+                Project concept
+               </td>
+              </tr>
+              <tr>
+               <td>
+                10:00 am
+               </td>
+               <td>
+                <i class="fa fa-circle text-info">
+                </i>
+                Staff meeting
+               </td>
+              </tr>
+              <tr>
+               <td>
+                2:50 pm
+               </td>
+               <td>
+                <i class="fa fa-circle text-warning">
+                </i>
+                Send out report
+               </td>
+              </tr>
+              <tr>
+               <td>
+                4:30 pm
+               </td>
+               <td>
+                <i class="fa fa-circle text-danger">
+                </i>
+                Appointment with Tang
+               </td>
+              </tr>
+             </tbody>
+            </table>
+           </div>
+          </li>
+         </ul>
+        </div>
+       </div>
+      </div>
+      <div class="tab-pane" id="tab-2">
+       <div class="pane-header">
+        <h3>
+         <i class="ti-settings">
+         </i>
+         Settings
+        </h3>
+        Application Settings
+        <span class="float-right">
+         <a class="text-carolina" href="pg_login.html">
+          Log-Out
+         </a>
+        </span>
+       </div>
+       <div class="pane-body">
+        <div class="card bg-transparent mb-3">
+         <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+           <h5 class="text-carolina">
+            <i class="ti-user">
+            </i>
+            User Settings
+           </h5>
+           Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+          </li>
+          <li class="list-group-item">
+           <input checked="checked" data-size="sm" data-toggle="toggle" type="checkbox"/>
+           Notifications
+          </li>
+          <li class="list-group-item">
+           <input checked="checked" data-size="sm" data-toggle="toggle" type="checkbox"/>
+           Dashboard Graphs
+          </li>
+          <li class="list-group-item">
+           <input checked="checked" data-off="No" data-on="Yes" data-size="sm" data-toggle="toggle" type="checkbox"/>
+           Get Daily Feed
+          </li>
+          <li class="list-group-item">
+           <h5 class="text-carolina">
+            <i class="ti-world">
+            </i>
+            Global Settings
+           </h5>
+           Global settings are only accessible by a super administrator or admin group. These settings control the application globally.
+          </li>
+          <li class="list-group-item">
+           <input data-off="No" data-on="Yes" data-size="sm" data-toggle="toggle" type="checkbox"/>
+           Show Subscription
+          </li>
+          <li class="list-group-item">
+           <input data-size="sm" data-toggle="toggle" type="checkbox"/>
+           SMTP Server
+           <div class="row mt-3">
+            <div class="input-group input-group-sm col">
+             <div class="input-group-prepend">
+              <span class="input-group-text">
+               SMTP
+              </span>
+             </div>
+             <input class="form-control"/>
+            </div>
+           </div>
+          </li>
+          <li class="list-group-item">
+           <input checked="checked" data-off="No" data-on="Yes" data-size="sm" data-toggle="toggle" type="checkbox"/>
+           Send Out Daily Report
+          </li>
+          <li class="list-group-item">
+           <input data-off="No" data-on="Yes" data-size="sm" data-toggle="toggle" type="checkbox"/>
+           Send Daily Cron Report
+          </li>
+          <li class="list-group-item">
+           <input data-off="No" data-on="Yes" data-size="sm" data-toggle="toggle" type="checkbox"/>
+           Backup Database Daily
+          </li>
+         </ul>
+        </div>
+       </div>
+      </div>
+      <div class="tab-pane" id="tab-3">
+       <div class="pane-header">
+        <h3>
+         <i class="ti-agenda">
+         </i>
+         Help
+        </h3>
+        Frequently Asked Questions
+        <span class="float-right">
+         <a class="text-carolina" href="pg_login.html">
+          Log-Out
+         </a>
+        </span>
+       </div>
+       <div class="pane-body">
+        <div class="accordion" id="faq-example">
+         <div class="card">
+          <div class="card-header">
+           <h2 class="mb-0">
+            <button class="btn btn-link" data-target="#faq1" data-toggle="collapse" type="button">
+             Frequently Asked Question #1
+            </button>
+           </h2>
+          </div>
+          <div class="collapse show" data-parent="#faq-example" id="faq1">
+           <div class="card-body">
+            Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+           </div>
+          </div>
+         </div>
+         <div class="card">
+          <div class="card-header">
+           <h2 class="mb-0">
+            <button class="btn btn-link collapsed" data-target="#faq2" data-toggle="collapse" type="button">
+             Frequently Asked Question #2
+            </button>
+           </h2>
+          </div>
+          <div class="collapse" data-parent="#faq-example" id="faq2">
+           <div class="card-body">
+            Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+           </div>
+          </div>
+         </div>
+         <div class="card">
+          <div class="card-header">
+           <h2 class="mb-0">
+            <button class="btn btn-link collapsed" data-target="#faq3" data-toggle="collapse" type="button">
+             Frequently Asked Question #3
+            </button>
+           </h2>
+          </div>
+          <div class="collapse" data-parent="#faq-example" id="faq3">
+           <div class="card-body">
+            Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+           </div>
+          </div>
+         </div>
+         <div class="card">
+          <div class="card-header">
+           <h2 class="mb-0">
+            <button class="btn btn-link collapsed" data-target="#faq4" data-toggle="collapse" type="button">
+             Frequently Asked Question #4
+            </button>
+           </h2>
+          </div>
+          <div class="collapse" data-parent="#faq-example" id="faq4">
+           <div class="card-body">
+            Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+           </div>
+          </div>
+         </div>
+         <div class="card">
+          <div class="card-header">
+           <h2 class="mb-0">
+            <button class="btn btn-link collapsed" data-target="#faq5" data-toggle="collapse" type="button">
+             Frequently Asked Question #5
+            </button>
+           </h2>
+          </div>
+          <div class="collapse" data-parent="#faq-example" id="faq5">
+           <div class="card-body">
+            Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+           </div>
+          </div>
+         </div>
+         <div class="card">
+          <div class="card-header">
+           <h2 class="mb-0">
+            <button class="btn btn-link collapsed" data-target="#faq6" data-toggle="collapse" type="button">
+             Frequently Asked Question #6
+            </button>
+           </h2>
+          </div>
+          <div class="collapse" data-parent="#faq-example" id="faq6">
+           <div class="card-body">
+            Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+           </div>
+          </div>
+         </div>
+         <div class="card">
+          <div class="card-header">
+           <h2 class="mb-0">
+            <button class="btn btn-link collapsed" data-target="#faq7" data-toggle="collapse" type="button">
+             Frequently Asked Question #7
+            </button>
+           </h2>
+          </div>
+          <div class="collapse" data-parent="#faq-example" id="faq7">
+           <div class="card-body">
+            Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div id="overlay">
+  </div>
+  </div>
+  <script src="assets/scripts/siqtheme.js">
+  </script>
+  <script>
+    function setStatus(kode, status) {
+      let statusText = '';
+      switch(status) {
+        case 'lolos_adm':
+          statusText = 'Lolos Administrasi';
+          break;
+        case 'revisi':
+          statusText = 'Perlu Revisi';
+          break;
+        case 'ditolak':
+          statusText = 'Ditolak';
+          break;
+      }
+      
+      if(confirm(`Apakah Anda yakin ingin mengubah status proposal ${kode} menjadi "${statusText}"?`)) {
+        alert(`Status proposal ${kode} telah diubah menjadi "${status}"`);
+        // In a real application, this would trigger an API call to update the status
+      }
+    }
+    
+    function viewDetail(kode) {
+      alert(`Menampilkan detail proposal ${kode}`);
+      // In a real application, this would open a detail page or modal
+    }
+  </script>
+ </body>
+</html>

@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible"/>
+  <meta content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0" name="viewport"/>
+  <meta content="width=device-width" name="viewport"/>
+  <title>
+   SIM-PPM - Sistem Informasi Manajemen Penelitian &amp; Pengabdian Masyarakat
+  </title>
+  <link href="assets/css/siqtheme.css" rel="stylesheet"/>
+  <link href="assets/vendors/apexcharts/apexcharts.css" rel="stylesheet"/>
+  <link href="assets/img/apple-icon.png" rel="apple-touch-icon" sizes="76x76"/>
+  <link href="assets/img/favicon.png" rel="icon" sizes="96x96" type="image/png"/>
+  <link href="assets/css/pages/dashboard1.css" rel="stylesheet"/>
+  <style>
+   .logo-subtitle {
+     font-size: 10px;
+     color: #94a3b8;
+     margin-top: 2px;
+     display: block;
+     text-align: left;
+     line-height: 1.2;
+   }
+  </style>
+ </head>
+ <body class="theme-dark">
+  <div class="grid-wrapper sidebar-bg bg1">
+   <div class="header">
+    <div class="header-bar">
+     <div class="brand">
+      <a class="logo" href="index.html">
+       <span class="text-carolina">SIM-PPM</span>
+       <div class="logo-subtitle">
+        Sistem Informasi Manajemen Penelitian &amp; Pengabdian Masyarakat
+       </div>
+      </a>
+      <a class="logo-sm text-carolina" href="index.html" style="display: none;">
+       siQ
+      </a>
+     </div>
+     <div class="btn-toggle">
+      <a class="slide-sidebar-btn" href="#" style="display: none;">
+       <i class="ti-menu">
+       </i>
+      </a>
+     </div>
+     <div class="navigation d-flex">
+      <form action="#" class="navbar-search" method="post" role="search">
+       <div class="input-group">
+        <div class="input-group-prepend">
+         <div class="input-group-text">
+          <i class="ti-search">
+          </i>
+         </div>
+        </div>
+        <input class="form-control" id="top-search" name="top-search" placeholder="Search for keywords"/>
+       </div>
+      </form>
+      <div class="navbar-menu d-flex">
+       <div class="menu-item">
+        <a class="btn" data-toggle="dropdown" href="#">
+         <i class="ti-bell">
+         </i>
+         <span class="badge badge-pill badge-danger">
+          3
+         </span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-right dropdown-alert">
+         <li class="dropdown-header text-center">
+          <a href="#">
+           <i class="ti-comment-alt">
+           </i>
+           View All Alerts
+           <i class="ti-angle-right">
+           </i>
+          </a>
+         </li>
+         <li>
+          <a href="#">
+           <i class="fa fa-user">
+           </i>
+           New user registered
+           <span>
+            Just now
+           </span>
+          </a>
+         </li>
+         <li>
+          <a href="#">
+           <i class="fa fa-calendar-plus-o">
+           </i>
+           New event created
+           <span>
+            5 min ago
+           </span>
+          </a>
+         </li>
+         <li>
+          <a href="#">
+           <i class="fa fa-area-chart">
+           </i>
+           Report ready to download
+           <span>
+            1 day ago
+           </span>
+          </a>
+         </li>
+         <li>
+          <a href="#">
+           <i class="fa fa-bank">
+           </i>
+           Bill payment reminder
+           <span>
+            1 day ago
+           </span>
+          </a>
+         </li>
+         <li>
+          <a href="#">
+           <i class="fa fa-clock-o">
+           </i>
+           Staff meeting
+           <span>
+            3 days ago
+           </span>
+          </a>
+         </li>
+        </ul>
+       </div>
+       <div class="menu-item">
+        <a class="btn" data-toggle="dropdown" href="#">
+         <i class="ti-email">
+         </i>
+         <span class="badge badge-pill badge-success">
+          7
+         </span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-right dropdown-message">
+         <li class="dropdown-header text-center">
+          <a href="#">
+           <i class="ti-comments">
+           </i>
+           View All Messages
+           <i class="ti-angle-right">
+           </i>
+          </a>
+         </li>
+         <li>
+          <img src="assets/img/profile/profile-04.jpg"/>
+          <div class="message-row">
+           <small>
+            24h ago
+           </small>
+           <a href="#">
+            <span class="message-user">
+             Pear Appleton
+            </span>
+            <br/>
+            Staff meeting on Tuesday at 4PM, remember to set date
+           </a>
+          </div>
+         </li>
+         <li>
+          <img src="assets/img/profile/profile-07.jpg"/>
+          <div class="message-row">
+           <small>
+            2h ago
+           </small>
+           <a href="#">
+            <span class="message-user">
+             siQuang Humbleman
+            </span>
+            <br/>
+            RE: Remember to generate PNL for October
+           </a>
+          </div>
+         </li>
+         <li>
+          <img src="assets/img/profile/profile-06.jpg"/>
+          <div class="message-row">
+           <small>
+            3d ago
+           </small>
+           <a href="#">
+            <span class="message-user">
+             Lemony Tang
+            </span>
+            <br/>
+            Appointment with lawyer, better call Saul!
+           </a>
+          </div>
+         </li>
+         <li>
+          <img src="assets/img/profile/profile-07.jpg"/>
+          <div class="message-row">
+           <small>
+            4d ago
+           </small>
+           <a href="#">
+            <span class="message-user">
+             siQuang Humbleman
+            </span>
+            <br/>
+            Theme designed by siQuang for siQthemes
+           </a>
+          </div>
+         </li>
+        </ul>
+       </div>
+       <div class="menu-item">
+        <a class="btn right-sidebar-toggle" href="#">
+         <i class="ti-user">
+         </i>
+        </a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-content">
+     <div class="sidebar-menu">
+      <ul>
+       <li class="header-menu">
+        Navigation
+       </li>
+       <li class="active">
+        <a href="index.html">
+         <i class="ti-dashboard">
+         </i>
+         <span class="menu-text">
+          Dashboard
+         </span>
+        </a>
+       </li>
+       <li class="maincat">
+        <a href="#">
+         <i class="ti-agenda">
+         </i>
+         <span class="menu-text">
+          Master Data
+         </span>
+        </a>
+        <div class="subcat">
+         <ul>
+          <li>
+           <a href="javascript:;">
+            Data Master
+           </a>
+          </li>
+          <li>
+           <a href="javascript:;">
+            Jurusan
+           </a>
+          </li>
+          <li>
+           <a href="javascript:;">
+            Prodi
+           </a>
+          </li>
+          <li>
+           <a href="javascript:;">
+            Users &amp; Roles
+           </a>
+          </li>
+         </ul>
+        </div>
+       </li>
+       <li class="maincat">
+        <a href="#">
+         <i class="ti-package">
+         </i>
+         <span class="menu-text">
+          PPM
+         </span>
+        </a>
+        <div class="subcat">
+         <ul>
+          <li>
+           <a href="javascript:;">
+            Kegiatan
+           </a>
+          </li>
+          <li>
+           <a href="javascript:;">
+            Skema &amp; Kuota
+           </a>
+          </li>
+          <li>
+           <a href="javascript:;">
+            Proposal
+           </a>
+          </li>
+         </ul>
+        </div>
+       </li>
+       <li class="maincat">
+        <a href="#">
+         <i class="ti-clipboard">
+         </i>
+         <span class="menu-text">
+          Seleksi
+         </span>
+        </a>
+        <div class="subcat">
+         <ul>
+          <li>
+           <a href="javascript:;">
+            Verifikasi Administrasi
+           </a>
+          </li>
+          <li>
+           <a href="javascript:;">
+            Penugasan Reviewer
+           </a>
+          </li>
+          <li>
+           <a href="javascript:;">
+            Penilaian Reviewer
+           </a>
+          </li>
+          <li>
+           <a href="javascript:;">
+            Keputusan Pleno
+           </a>
+          </li>
+         </ul>
+        </div>
+       </li>
+       <li class="maincat">
+        <a href="#">
+         <i class="ti-files">
+         </i>
+         <span class="menu-text">
+          Pelaksanaan
+         </span>
+        </a>
+        <div class="subcat">
+         <ul>
+          <li>
+           <a href="javascript:;">
+            Kontrak &amp; Termin
+           </a>
+          </li>
+          <li>
+           <a href="javascript:;">
+            SPJ
+           </a>
+          </li>
+          <li>
+           <a href="javascript:;">
+            Monev
+           </a>
+          </li>
+          <li>
+           <a href="javascript:;">
+            Luaran
+           </a>
+          </li>
+         </ul>
+        </div>
+       </li>
+      </ul>
+     </div>
+    </div>
+   </div>
+   <div class="main">
+    <!-- Notification area -->
+    <div id="notification-area" class="mb-3">
+      <!-- Success notification will appear here after login -->
+    </div>
+    
+    <!-- Year filter row -->
+    <div class="row mb-4">
+     <div class="col-12">
+      <div class="card shadow-lg">
+       <div class="card-body d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="ti-filter text-primary me-2"></i>Filter Data</h5>
+        <div class="d-flex align-items-center">
+         <label class="me-2 mb-0">Tahun:</label>
+         <select id="yearFilter" class="form-control w-auto">
+          <option value="all">Semua Tahun</option>
+          <option value="2020">2020</option>
+          <option value="2021">2021</option>
+          <option value="2022">2022</option>
+          <option value="2023">2023</option>
+          <option value="2024">2024</option>
+          <option value="2025" selected>2025</option>
+         </select>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    
+    <div class="row">
+     <div class="col">
+      <ol class="breadcrumb">
+       <li class="breadcrumb-item">
+        <i class="ti-home">
+        </i>
+        Dashboard
+       </li>
+      </ol>
+     </div>
+    </div>
+    
+    <!-- ROW 1: 4 equal small cards horizontally -->
+    <div class="row">
+     <div class="col-md-3">
+      <div class="card mb-3">
+       <div class="card-body">
+        <div class="icon-left text-secondary">
+         <i class="ti-files">
+         </i>
+        </div>
+        <div class="number-right text-right">
+         <h6 class="bold text-secondary">
+          Total Proposal
+         </h6>
+         <h3 class="card-title text-warning bold">
+          1,248
+         </h3>
+        </div>
+        <div class="progress progress-bar-sm">
+         <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" class="progress-bar bg-warning" role="progressbar" style="width: 100%">
+         </div>
+        </div>
+        <div class="progress-text text-secondary">
+         <span class="float-left">
+          <small>
+           Total Keseluruhan
+          </small>
+         </span>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="col-md-3">
+      <div class="card mb-3">
+       <div class="card-body">
+        <div class="icon-left text-secondary">
+         <i class="ti-check-box">
+         </i>
+        </div>
+        <div class="number-right text-right">
+         <h6 class="bold text-secondary">
+          Diterima
+         </h6>
+         <h3 class="card-title text-primary bold">
+          892
+         </h3>
+        </div>
+        <div class="progress progress-bar-sm">
+         <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="72" class="progress-bar bg-primary" role="progressbar" style="width: 72%">
+         </div>
+        </div>
+        <div class="progress-text text-secondary">
+         <span class="float-left">
+          <small>
+           Telah Disetujui
+          </small>
+         </span>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="col-md-3">
+      <div class="card mb-3">
+       <div class="card-body">
+        <div class="icon-left text-secondary">
+         <i class="ti-pencil-alt">
+         </i>
+        </div>
+        <div class="number-right text-right">
+         <h6 class="bold text-secondary">
+          Berjalan
+         </h6>
+         <h3 class="card-title text-bubblegum bold">
+          245
+         </h3>
+        </div>
+        <div class="progress progress-bar-sm">
+         <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="20" class="progress-bar bg-bubblegum" role="progressbar" style="width: 20%">
+         </div>
+        </div>
+        <div class="progress-text text-secondary">
+         <span class="float-left">
+          <small>
+           Sedang Aktif
+          </small>
+         </span>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="col-md-3">
+      <div class="card mb-3">
+       <div class="card-body">
+        <div class="icon-left text-secondary">
+         <i class="ti-close">
+         </i>
+        </div>
+        <div class="number-right text-right">
+         <h6 class="bold text-secondary">
+          Ditolak
+         </h6>
+         <h3 class="card-title text-danger bold">
+          111
+         </h3>
+        </div>
+        <div class="progress progress-bar-sm">
+         <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="9" class="progress-bar bg-danger" role="progressbar" style="width: 9%">
+         </div>
+        </div>
+        <div class="progress-text text-secondary">
+         <span class="float-left">
+          <small>
+           Ditolak
+          </small>
+         </span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    
+    <!-- ROW 2: Left (wide card): Trek Keuangan (Kontrak vs SPJ), Right (medium card): Distribusi Status Proposal -->
+    <div class="row">
+     <div class="col-lg-8">
+      <div class="card mb-3 shadow-lg">
+       <div class="card-header d-flex align-items-center">
+          <div class="caption fs-5">Trek Keuangan (Kontrak vs SPJ)</div>
+       </div>
+       <div class="card-body" id="tren-keuangan-chart" style="height: 350px;">
+        <!-- Chart will render here -->
+       </div>
+      </div>
+     </div>
+     <div class="col-lg-4">
+      <div class="card mb-3 shadow-lg">
+       <div class="card-header d-flex align-items-center">
+          <div class="caption fs-5">Distribusi Status Proposal</div>
+       </div>
+       <div class="card-body" id="distribusi-status-chart" style="height: 350px;">
+        <!-- Chart will render here -->
+       </div>
+      </div>
+     </div>
+    </div>
+    
+    <!-- ROW 3: Left (wide card): Luaran per Jenis (tahun terpilih), Right (medium card): Top 10 Dosen (proposal didanai) -->
+    <div class="row">
+     <div class="col-lg-8">
+      <div class="card mb-3 shadow-lg">
+       <div class="card-header d-flex align-items-center">
+          <div class="caption fs-5">Luaran per Jenis (tahun terpilih)</div>
+       </div>
+       <div class="card-body" id="luaran-jenis-chart" style="height: 350px;">
+        <!-- Chart will render here -->
+       </div>
+      </div>
+     </div>
+     <div class="col-lg-4">
+      <div class="card mb-3 shadow-lg">
+       <div class="card-header d-flex align-items-center">
+          <div class="caption fs-5">Top 10 Dosen (proposal didanai)</div>
+       </div>
+       <div class="card-body" id="top-dosen-chart" style="height: 350px;">
+        <!-- Chart will render here -->
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="footer">
+    <p class="text-center mt-3">
+     Copyright © 2019-2020 siQtheme by 3M Square. All rights reserved.
+    </p>
+   </div>
+   <div id="sidebar-right">
+    <div class="sidebar-right-container">
+     <ul class="nav nav-tabs">
+      <li class="nav-item">
+       <a class="nav-link active" data-toggle="tab" href="#tab-1">
+        Profile
+       </a>
+      </li>
+      <li>
+       <a class="nav-link" data-toggle="tab" href="#tab-2">
+        Settings
+       </a>
+      </li>
+      <li>
+       <a class="nav-link" data-toggle="tab" href="#tab-3">
+        Help
+       </a>
+      </li>
+     </ul>
+     <div class="tab-content">
+      <div class="tab-pane show active" id="tab-1">
+       <div class="pane-header">
+        <h3>
+         <i class="ti-user">
+         </i>
+         User Panel
+        </h3>
+        <i class="fa fa-circle text-success">
+        </i>
+        <span class="profile-user">
+         siQuang Humbleman
+        </span>
+        <span class="float-right">
+         <a class="text-carolina" href="#">
+          Log-Out
+         </a>
+        </span>
+       </div>
+       <div class="pane-body">
+        <div class="card bg-transparent mb-3">
+         <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+           <h5 class="mb-3">
+            My Theme
+           </h5>
+           <div class="btn-group mb-2">
+            <button class="btn switch-theme btn-light" id="theme-default" type="button">
+             Light
+            </button>
+            <button class="btn switch-theme btn-dark" id="theme-dark" type="button">
+             Dark
+            </button>
+            <button class="btn switch-theme btn-primary" id="theme-blue" type="button">
+             Blue
+            </button>
+           </div>
+          </li>
+          <li class="list-group-item">
+           <h5 class="mb-3">
+            My Profile
+           </h5>
+           <form class="form-update-profile">
+            <div class="form-group row">
+             <label class="col-form-label col-md-4">
+              Firstname:
+             </label>
+             <div class="col">
+              <input class="form-control-plaintext" name="first_name" value="siQuang"/>
+             </div>
+            </div>
+            <div class="form-group row">
+             <label class="col-form-label col-md-4">
+              Lastname:
+             </label>
+             <div class="col">
+              <input class="form-control-plaintext" name="last_name" value="Humbleman"/>
+             </div>
+            </div>
+            <div class="form-group row">
+             <label class="col-form-label col-md-4">
+              Email:
+             </label>
+             <div class="col">
+              <input class="form-control-plaintext" name="email" value="siquang@example.com"/>
+             </div>
+            </div>
+            <div class="form-group row">
+             <label class="col-form-label col-md-4">
+              Username:
+             </label>
+             <div class="col">
+              <input class="form-control-plaintext" name="username" value="siquang"/>
+             </div>
+            </div>
+            <div class="form-group row">
+             <label class="col-form-label col-md-4">
+              Password:
+             </label>
+             <div class="col">
+              <input class="form-control-plaintext" name="password" type="password" value="123456789"/>
+             </div>
+            </div>
+            <div class="col offset-md-4 pl-2">
+             <button class="btn btn-sm btn-primary" type="submit">
+              Update
+             </button>
+            </div>
+           </form>
+          </li>
+          <li class="list-group-item">
+           <h5 class="mb-3">
+            Messages
+            <span class="badge badge-pill badge-info pull-right">
+             4
+            </span>
+           </h5>
+           <div class="message-group d-flex flex-row mb-3">
+            <a href="#">
+             <img alt="image" class="rounded" src="assets/img/profile/profile-01.jpg"/>
+            </a>
+            <div class="message-item">
+             <small class="text-carolina">
+              Today 3:30 pm
+             </small>
+             <br/>
+             Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+            </div>
+           </div>
+           <div class="message-group d-flex flex-row mb-3">
+            <a href="#">
+             <img alt="image" class="rounded" src="assets/img/profile/profile-03.jpg"/>
+            </a>
+            <div class="message-item">
+             <small class="text-carolina">
+              Today 12:45 pm
+             </small>
+             <br/>
+             Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip aute irure dolor in.
+            </div>
+           </div>
+           <div class="message-group d-flex flex-row mb-3">
+            <a href="#">
+             <img alt="image" class="rounded" src="assets/img/profile/profile-02.jpg"/>
+            </a>
+            <div class="message-item">
+             <small class="text-carolina">
+              Yesterday 5:20 pm
+             </small>
+             <br/>
+             Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+            </div>
+           </div>
+           <div class="message-group d-flex flex-row">
+            <a href="#">
+             <img alt="image" class="rounded" src="assets/img/profile/profile-05.jpg"/>
+            </a>
+            <div class="message-item">
+             <small class="text-carolina">
+              Tuesday 2:20 pm
+             </small>
+             <br/>
+             Sunt in culpa qui officia deserunt mollit anim est laborum voluptate.
+            </div>
+           </div>
+          </li>
+          <li class="list-group-item">
+           <h5>
+            Upcoming Events
+           </h5>
+           <p class="card-text">
+            for Monday - February 25, 2019
+           </p>
+           <div class="profile-calendar">
+            <table class="table table-bordered table-hover table-sm">
+             <thead class="thead-light">
+              <tr>
+               <th scope="col">
+                Schedule
+               </th>
+               <th scope="col">
+                Events
+               </th>
+              </tr>
+             </thead>
+             <tbody>
+              <tr>
+               <td>
+                All-day
+               </td>
+               <td>
+                <i class="fa fa-circle text-info">
+                </i>
+                Project concept
+               </td>
+              </tr>
+              <tr>
+               <td>
+                10:00 am
+               </td>
+               <td>
+                <i class="fa fa-circle text-info">
+                </i>
+                Staff meeting
+               </td>
+              </tr>
+              <tr>
+               <td>
+                2:50 pm
+               </td>
+               <td>
+                <i class="fa fa-circle text-warning">
+                </i>
+                Send out report
+               </td>
+              </tr>
+              <tr>
+               <td>
+                4:30 pm
+               </td>
+               <td>
+                <i class="fa fa-circle text-danger">
+                </i>
+                Appointment with Tang
+               </td>
+              </tr>
+             </tbody>
+            </table>
+           </div>
+          </li>
+         </ul>
+        </div>
+       </div>
+      </div>
+      <div class="tab-pane" id="tab-2">
+       <div class="pane-header">
+        <h3>
+         <i class="ti-settings">
+         </i>
+         Settings
+        </h3>
+        Application Settings
+        <span class="float-right">
+         <a class="text-carolina" href="#">
+          Log-Out
+         </a>
+        </span>
+       </div>
+       <div class="pane-body">
+        <div class="card bg-transparent mb-3">
+         <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+           <h5 class="text-carolina">
+            <i class="ti-user">
+            </i>
+            User Settings
+           </h5>
+           Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+          </li>
+          <li class="list-group-item">
+           <input checked="checked" data-size="sm" data-toggle="toggle" type="checkbox"/>
+           Notifications
+          </li>
+          <li class="list-group-item">
+           <input checked="checked" data-size="sm" data-toggle="toggle" type="checkbox"/>
+           Dashboard Graphs
+          </li>
+          <li class="list-group-item">
+           <input checked="checked" data-off="No" data-on="Yes" data-size="sm" data-toggle="toggle" type="checkbox"/>
+           Get Daily Feed
+          </li>
+          <li class="list-group-item">
+           <h5 class="text-carolina">
+            <i class="ti-world">
+            </i>
+            Global Settings
+           </h5>
+           Global settings are only accessible by a super administrator or admin group. These settings control the application globally.
+          </li>
+          <li class="list-group-item">
+           <input data-off="No" data-on="Yes" data-size="sm" data-toggle="toggle" type="checkbox"/>
+           Show Subscription
+          </li>
+          <li class="list-group-item">
+           <input data-size="sm" data-toggle="toggle" type="checkbox"/>
+           SMTP Server
+           <div class="row mt-3">
+            <div class="input-group input-group-sm col">
+             <div class="input-group-prepend">
+              <span class="input-group-text">
+               SMTP
+              </span>
+             </div>
+             <input class="form-control"/>
+            </div>
+           </div>
+          </li>
+          <li class="list-group-item">
+           <input checked="checked" data-off="No" data-on="Yes" data-size="sm" data-toggle="toggle" type="checkbox"/>
+           Send Out Daily Report
+          </li>
+          <li class="list-group-item">
+           <input data-off="No" data-on="Yes" data-size="sm" data-toggle="toggle" type="checkbox"/>
+           Send Daily Cron Report
+          </li>
+          <li class="list-group-item">
+           <input data-off="No" data-on="Yes" data-size="sm" data-toggle="toggle" type="checkbox"/>
+           Backup Database Daily
+          </li>
+         </ul>
+        </div>
+       </div>
+      </div>
+      <div class="tab-pane" id="tab-3">
+       <div class="pane-header">
+        <h3>
+         <i class="ti-agenda">
+         </i>
+         Help
+        </h3>
+        Frequently Asked Questions
+        <span class="float-right">
+         <a class="text-carolina" href="#">
+          Log-Out
+         </a>
+        </span>
+       </div>
+       <div class="pane-body">
+        <div class="accordion" id="faq-example">
+         <div class="card">
+          <div class="card-header">
+           <h2 class="mb-0">
+            <button class="btn btn-link" data-target="#faq1" data-toggle="collapse" type="button">
+             Frequently Asked Question #1
+            </button>
+           </h2>
+          </div>
+          <div class="collapse show" data-parent="#faq-example" id="faq1">
+           <div class="card-body">
+            Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+           </div>
+          </div>
+         </div>
+         <div class="card">
+          <div class="card-header">
+           <h2 class="mb-0">
+            <button class="btn btn-link collapsed" data-target="#faq2" data-toggle="collapse" type="button">
+             Frequently Asked Question #2
+            </button>
+           </h2>
+          </div>
+          <div class="collapse" data-parent="#faq-example" id="faq2">
+           <div class="card-body">
+            Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+           </div>
+          </div>
+         </div>
+         <div class="card">
+          <div class="card-header">
+           <h2 class="mb-0">
+            <button class="btn btn-link collapsed" data-target="#faq3" data-toggle="collapse" type="button">
+             Frequently Asked Question #3
+            </button>
+           </h2>
+          </div>
+          <div class="collapse" data-parent="#faq-example" id="faq3">
+           <div class="card-body">
+            Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+           </div>
+          </div>
+         </div>
+         <div class="card">
+          <div class="card-header">
+           <h2 class="mb-0">
+            <button class="btn btn-link collapsed" data-target="#faq4" data-toggle="collapse" type="button">
+             Frequently Asked Question #4
+            </button>
+           </h2>
+          </div>
+          <div class="collapse" data-parent="#faq-example" id="faq4">
+           <div class="card-body">
+            Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+           </div>
+          </div>
+         </div>
+         <div class="card">
+          <div class="card-header">
+           <h2 class="mb-0">
+            <button class="btn btn-link collapsed" data-target="#faq5" data-toggle="collapse" type="button">
+             Frequently Asked Question #5
+            </button>
+           </h2>
+          </div>
+          <div class="collapse" data-parent="#faq-example" id="faq5">
+           <div class="card-body">
+            Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+           </div>
+          </div>
+         </div>
+         <div class="card">
+          <div class="card-header">
+           <h2 class="mb-0">
+            <button class="btn btn-link collapsed" data-target="#faq6" data-toggle="collapse" type="button">
+             Frequently Asked Question #6
+            </button>
+           </h2>
+          </div>
+          <div class="collapse" data-parent="#faq-example" id="faq6">
+           <div class="card-body">
+            Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+           </div>
+          </div>
+         </div>
+         <div class="card">
+          <div class="card-header">
+           <h2 class="mb-0">
+            <button class="btn btn-link collapsed" data-target="#faq7" data-toggle="collapse" type="button">
+             Frequently Asked Question #7
+            </button>
+           </h2>
+          </div>
+          <div class="collapse" data-parent="#faq-example" id="faq7">
+           <div class="card-body">
+            Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div id="overlay">
+   </div>
+  </div>
+  <script src="assets/scripts/siqtheme.js">
+  </script>
+  <script src="assets/vendors/apexcharts/apexcharts.js">
+  </script>
+  <script src="assets/scripts/pages/dashboard1.js">
+  </script>
+  <script>
+    // Show login success notification
+    function showLoginNotification() {
+      const notificationArea = document.getElementById('notification-area');
+      if (notificationArea) {
+        notificationArea.innerHTML = `
+          <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="ti-check-box me-2"></i> Login berhasil! Selamat datang di SIM-PPM.
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+        `;
+        
+        // Auto-hide the notification after 5 seconds
+        setTimeout(function() {
+          const alertElement = notificationArea.querySelector('.alert');
+          if (alertElement) {
+            $(alertElement).alert('close');
+          }
+        }, 5000);
+      }
+    }
+    
+    // Check if user just logged in by looking at localStorage
+    // For demo purposes, we'll show the notification only if login flag exists
+    document.addEventListener('DOMContentLoaded', function() {
+      const isLoggedIn = localStorage.getItem('isLoggedIn');
+      const currentUser = localStorage.getItem('currentUser');
+      
+      if (isLoggedIn === 'true' && currentUser) {
+        // Only show the login notification if it's the first time after login
+        // We'll clear the flag so it doesn't keep showing
+        if (sessionStorage.getItem('showLoginNotification') !== 'false') {
+          showLoginNotification();
+          sessionStorage.setItem('showLoginNotification', 'false');
+        }
+        
+        // Reset the login flag after showing the notification once
+        setTimeout(function() {
+          localStorage.removeItem('isLoggedIn');
+        }, 2000); // Remove after 2 seconds to prevent showing again if page is refreshed
+      }
+    });
+    
+    // Initialize the charts after page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      let lineChart, donutChart, barChart, hBarChart;
+      
+      // Function to generate random data for simulation
+      function generateRandomData(baseData, variation = 5) {
+        return baseData.map(value => {
+          const change = (Math.random() - 0.5) * variation;
+          return Math.max(0, value + change);
+        });
+      }
+      
+      // Initialize all charts
+      function initCharts() {
+        // Trek Keuangan (Kontrak vs SPJ) - Line Chart
+        var lineChartOptions = {
+          chart: {
+            height: 280,
+            type: 'line',
+            foreColor: '#999',
+            toolbar: {
+              show: false,
+              tools: {
+                download: true,
+                selection: true,
+                zoom: true,
+                zoomin: true,
+                zoomout: true,
+                pan: true,
+                reset: true
+              }
+            },
+            zoom: {
+              enabled: true
+            },
+            animations: {
+              enabled: true,
+              easing: 'easeinout',
+              speed: 800,
+              animateGradually: {
+                enabled: true,
+                delay: 150
+              },
+              dynamicAnimation: {
+                enabled: true,
+                speed: 350
+              }
+            }
+          },
+          colors: ['#3b82f6', '#10b981'],
+          series: [{
+            name: "Kontrak",
+            data: [30, 40, 35, 50, 49, 60, 70, 91, 125]
+          }, {
+            name: "SPJ",
+            data: [23, 28, 32, 38, 45, 52, 60, 72, 90]
+          }],
+          dataLabels: {
+            enabled: false
+          },
+          stroke: {
+            curve: 'smooth',
+            width: 3
+          },
+          xaxis: {
+            categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'],
+            labels: {
+              style: {
+                colors: '#94a3b8'
+              }
+            },
+            axisBorder: {
+              show: true,
+              color: 'rgba(255, 255, 255, 0.1)'
+            },
+            axisTicks: {
+              show: true,
+              color: 'rgba(255, 255, 255, 0.1)'
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: '#94a3b8'
+              }
+            }
+          },
+          grid: {
+            borderColor: 'rgba(255, 255, 255, 0.1)',
+            strokeDashArray: 5,
+            xaxis: {
+              lines: {
+                show: true
+              }
+            }
+          },
+          tooltip: {
+            enabled: true,
+            fixed: {
+              enabled: true,
+              position: 'topLeft',
+              offsetX: 0,
+              offsetY: 30,
+            },
+            style: {
+              fontSize: '12px',
+            },
+            onDatasetHover: {
+              highlightDataSeries: true,
+            },
+          },
+          legend: {
+            position: 'top',
+            horizontalAlign: 'right',
+            fontSize: '12px',
+            labels: {
+              colors: '#94a3b8'
+            },
+            itemMargin: {
+              horizontal: 10,
+              vertical: 5
+            },
+            markers: {
+              width: 10,
+              height: 10,
+              strokeWidth: 0,
+              radius: 5
+            }
+          },
+          fill: {
+            type: 'gradient',
+            gradient: {
+              shade: 'dark',
+              type: 'horizontal',
+              shadeIntensity: 0.5,
+              inverseColors: false,
+              opacityFrom: 0.8,
+              opacityTo: 0.3,
+              stops: [0, 100, 100, 100]
+            }
+          }
+        };
+        
+        if(document.getElementById('tren-keuangan-chart')) {
+          lineChart = new ApexCharts(document.querySelector("#tren-keuangan-chart"), lineChartOptions);
+          lineChart.render();
+        }
+        
+        // Distribusi Status Proposal - Donut Chart
+        var donutChartOptions = {
+          chart: {
+            type: 'donut',
+            height: 300,
+            animations: {
+              enabled: true,
+              easing: 'easeinout',
+              speed: 800,
+              animateGradually: {
+                enabled: true,
+                delay: 150
+              },
+              dynamicAnimation: {
+                enabled: true,
+                speed: 350
+              }
+            }
+          },
+          series: [44, 55, 13, 43, 22],
+          labels: ['Diterima', 'Berjalan', 'Ditolak', 'Pending', 'Draf'],
+          colors: ['#10b981', '#0ea5e9', '#ef4444', '#f59e0b', '#8b5cf6'],
+          responsive: [{
+            breakpoint: 480,
+            options: {
+              chart: {
+                width: 200
+              },
+              legend: {
+                position: 'bottom',
+                fontSize: '12px',
+                formatter: undefined
+              }
+            }
+          }],
+          stroke: {
+            width: 0
+          },
+          dataLabels: {
+            enabled: false
+          },
+          tooltip: {
+            enabled: true,
+            style: {
+              fontSize: '12px',
+            },
+            y: {
+              formatter: function(val) {
+                return val + " Proposal"
+              }
+            }
+          },
+          legend: {
+            position: 'bottom',
+            fontSize: '12px',
+            labels: {
+              colors: '#94a3b8',
+              useSeriesColors: false
+            },
+            itemMargin: {
+              horizontal: 5,
+              vertical: 5
+            },
+            markers: {
+              width: 10,
+              height: 10,
+              strokeWidth: 0,
+              radius: 5
+            }
+          },
+          plotOptions: {
+            pie: {
+              donut: {
+                labels: {
+                  show: true,
+                  name: {
+                    fontSize: '14px',
+                    color: '#94a3b8'
+                  },
+                  value: {
+                    fontSize: '16px',
+                    fontWeight: 'bold',
+                    color: '#e2e8f0'
+                  },
+                  total: {
+                    show: true,
+                    label: 'Total',
+                    fontSize: '14px',
+                    fontWeight: 600,
+                    color: '#e2e8f0',
+                    formatter: function (w) {
+                      return w.globals.seriesTotals.reduce((a, b) => {
+                        return a + b
+                      }, 0)
+                    }
+                  }
+                }
+              }
+            }
+          }
+        };
+        
+        if(document.getElementById('distribusi-status-chart')) {
+          donutChart = new ApexCharts(document.querySelector("#distribusi-status-chart"), donutChartOptions);
+          donutChart.render();
+        }
+        
+        // Luaran per Jenis (tahun terpilih) - Vertical Bar Chart
+        var barChartOptions = {
+          chart: {
+            height: 280,
+            type: 'bar',
+            foreColor: '#999',
+            toolbar: {
+              show: true,
+              tools: {
+                download: true,
+                selection: true,
+                zoom: true,
+                zoomin: true,
+                zoomout: true,
+                pan: true,
+                reset: true
+              }
+            },
+            zoom: {
+              enabled: true
+            },
+            animations: {
+              enabled: true,
+              easing: 'easeinout',
+              speed: 800,
+              animateGradually: {
+                enabled: true,
+                delay: 150
+              },
+              dynamicAnimation: {
+                enabled: true,
+                speed: 350
+              }
+            }
+          },
+          colors: ['#3b82f6'],
+          series: [{
+            name: 'Jumlah Luaran',
+            data: [44, 55, 57, 56, 61, 58, 63, 60, 66]
+          }],
+          plotOptions: {
+            bar: {
+              columnWidth: '60%',
+              endingShape: 'rounded',
+              borderRadius: 6
+            }
+          },
+          dataLabels: {
+            enabled: false
+          },
+          stroke: {
+            show: true,
+            width: 2,
+            colors: ['transparent']
+          },
+          xaxis: {
+            categories: ['Artikel', 'Patent', 'HKI', 'Buku', 'Modul', 'Prosiding', 'Lainnya', 'Video', 'Software'],
+            labels: {
+              style: {
+                colors: '#94a3b8'
+              }
+            },
+            axisBorder: {
+              show: true,
+              color: 'rgba(255, 255, 255, 0.1)'
+            },
+            axisTicks: {
+              show: true,
+              color: 'rgba(255, 255, 255, 0.1)'
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: '#94a3b8'
+              }
+            }
+          },
+          grid: {
+            borderColor: 'rgba(255, 255, 255, 0.1)',
+            strokeDashArray: 5,
+          },
+          tooltip: {
+            enabled: true,
+            fixed: {
+              enabled: true,
+              position: 'topLeft',
+              offsetX: 0,
+              offsetY: 30,
+            },
+            style: {
+              fontSize: '12px',
+            },
+            y: {
+              formatter: function(val) {
+                return val + " Luaran"
+              }
+            }
+          },
+          legend: {
+            position: 'top',
+            horizontalAlign: 'right',
+            fontSize: '12px',
+            labels: {
+              colors: '#94a3b8'
+            }
+          },
+          fill: {
+            type: 'gradient',
+            gradient: {
+              shade: 'dark',
+              type: 'vertical',
+              shadeIntensity: 0.5,
+              inverseColors: false,
+              opacityFrom: 0.8,
+              opacityTo: 0.3,
+              stops: [0, 100, 100, 100]
+            }
+          }
+        };
+        
+        if(document.getElementById('luaran-jenis-chart')) {
+          barChart = new ApexCharts(document.querySelector("#luaran-jenis-chart"), barChartOptions);
+          barChart.render();
+        }
+        
+        // Top 10 Dosen (proposal didanai) - Horizontal Bar Chart
+        var hBarChartOptions = {
+          chart: {
+            height: 280,
+            type: 'bar',
+            foreColor: '#999',
+            toolbar: {
+              show: true,
+              tools: {
+                download: true,
+                selection: true,
+                zoom: true,
+                zoomin: true,
+                zoomout: true,
+                pan: true,
+                reset: true
+              }
+            },
+            zoom: {
+              enabled: true
+            },
+            animations: {
+              enabled: true,
+              easing: 'easeinout',
+              speed: 800,
+              animateGradually: {
+                enabled: true,
+                delay: 150
+              },
+              dynamicAnimation: {
+                enabled: true,
+                speed: 350
+              }
+            }
+          },
+          colors: ['#f59e0b'],
+          plotOptions: {
+            bar: {
+              borderRadius: 6,
+              horizontal: true,
+              barHeight: '70%',
+              distributed: false
+            }
+          },
+          dataLabels: {
+            enabled: false
+          },
+          stroke: {
+            show: true,
+            width: 2,
+            colors: ['transparent']
+          },
+          series: [{
+            name: 'Jumlah Proposal',
+            data: [22, 18, 15, 12, 10, 8, 7, 6, 5, 4]
+          }],
+          xaxis: {
+            categories: ['Dr. Ahmad Fauzi', 'Prof. Siti Rahmawati', 'Dr. Budi Santoso', 'Dr. Rina Kurnia', 'Dr. Joko Susilo', 'Dr. Maya Dewi', 'Dr. Rizki Pratama', 'Dr. Lina Marlina', 'Dr. Agus Salim', 'Dr. Yuni Kartika'],
+            labels: {
+              style: {
+                colors: '#94a3b8',
+                maxWidth: 150
+              }
+            },
+            axisBorder: {
+              show: true,
+              color: 'rgba(255, 255, 255, 0.1)'
+            },
+            axisTicks: {
+              show: true,
+              color: 'rgba(255, 255, 255, 0.1)'
+            }
+          },
+          yaxis: {
+            labels: {
+              style: {
+                colors: '#94a3b8'
+              }
+            }
+          },
+          grid: {
+            borderColor: 'rgba(255, 255, 255, 0.1)',
+            strokeDashArray: 5,
+          },
+          tooltip: {
+            enabled: true,
+            fixed: {
+              enabled: true,
+              position: 'topLeft',
+              offsetX: 0,
+              offsetY: 30,
+            },
+            style: {
+              fontSize: '12px',
+            },
+            y: {
+              formatter: function(val) {
+                return val + " Proposal"
+              }
+            }
+          },
+          legend: {
+            position: 'top',
+            horizontalAlign: 'right',
+            fontSize: '12px',
+            labels: {
+              colors: '#94a3b8'
+            }
+          },
+          fill: {
+            type: 'gradient',
+            gradient: {
+              shade: 'dark',
+              type: 'horizontal',
+              shadeIntensity: 0.5,
+              inverseColors: false,
+              opacityFrom: 0.8,
+              opacityTo: 0.3,
+              stops: [0, 100, 100, 100]
+            }
+          }
+        };
+        
+        if(document.getElementById('top-dosen-chart')) {
+          hBarChart = new ApexCharts(document.querySelector("#top-dosen-chart"), hBarChartOptions);
+          hBarChart.render();
+        }
+      }
+      
+      // Initialize charts
+      initCharts();
+      
+      // Dynamic update function for line chart (simulating real-time data)
+      function updateLineChart() {
+        if (lineChart) {
+          // Simulate new data points
+          const newData1 = generateRandomData([30, 40, 35, 50, 49, 60, 70, 91, 125], 8);
+          const newData2 = generateRandomData([23, 28, 32, 38, 45, 52, 60, 72, 90], 8);
+          
+          lineChart.updateSeries([
+            {
+              name: "Kontrak",
+              data: newData1
+            },
+            {
+              name: "SPJ",
+              data: newData2
+            }
+          ]);
+        }
+      }
+      
+      // Dynamic update function for bar chart
+      function updateBarChart() {
+        if (barChart) {
+          const newData = generateRandomData([44, 55, 57, 56, 61, 58, 63, 60, 66], 10);
+          
+          barChart.updateSeries([{
+            name: 'Jumlah Luaran',
+            data: newData
+          }]);
+        }
+      }
+      
+      // Dynamic update function for horizontal bar chart
+      function updateHBarChart() {
+        if (hBarChart) {
+          const newData = generateRandomData([22, 18, 15, 12, 10, 8, 7, 6, 5, 4], 3);
+          
+          hBarChart.updateSeries([{
+            name: 'Jumlah Proposal',
+            data: newData
+          }]);
+        }
+      }
+      
+      // Dynamic update function for donut chart
+      function updateDonutChart() {
+        if (donutChart) {
+          // Generate new values that sum to around the same total
+          const total = 177; // approximate original total
+          const newValues = [];
+          let sum = 0;
+          
+          // Generate 4 random values
+          for (let i = 0; i < 4; i++) {
+            const val = Math.floor(Math.random() * 30) + 20; // 20-50 range
+            newValues.push(val);
+            sum += val;
+          }
+          
+          // Last value makes up the difference to reach total
+          newValues.push(Math.max(0, total - sum));
+          
+          donutChart.updateSeries(newValues);
+        }
+      }
+      
+      // Set up dynamic updates (only for demonstration - in real app you'd have real data)
+      setInterval(function() {
+        updateLineChart();
+        updateBarChart();
+        updateHBarChart();
+        updateDonutChart();
+      }, 10000); // Update every 10 seconds
+      
+      // Year filter functionality
+      const yearFilter = document.getElementById('yearFilter');
+      if (yearFilter) {
+        yearFilter.addEventListener('change', function() {
+          const selectedYear = this.value;
+          console.log('Filtering data for year:', selectedYear);
+          
+          // In a real application, this would update charts based on selected year
+          // For now, just log the selection
+          let yearText = selectedYear;
+          if (selectedYear === 'all') {
+            yearText = 'Semua Tahun';
+          }
+          
+          // Optional: Show a temporary message about the filter change
+          const notificationArea = document.getElementById('notification-area');
+          if (notificationArea) {
+            // Create a temporary notification for the filter change
+            const filterNotification = document.createElement('div');
+            filterNotification.className = 'alert alert-info alert-dismissible fade show';
+            filterNotification.setAttribute('role', 'alert');
+            filterNotification.innerHTML = `
+              <i class="ti-stats-up me-2"></i> Data difilter untuk tahun: ${yearText}
+              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            `;
+            
+            notificationArea.prepend(filterNotification);
+            
+            // Auto-hide after 3 seconds
+            setTimeout(function() {
+              if (filterNotification) {
+                $(filterNotification).alert('close');
+              }
+            }, 3000);
+          }
+        });
+      }
+      
+      // Add click event to pause/resume updates
+      document.addEventListener('click', function() {
+        // Add a slight delay to allow for other interactions
+      });
+    });
+  </script>
+  <!-- YOLO-TASK COMPLETED -->
+ </body>
+</html>
