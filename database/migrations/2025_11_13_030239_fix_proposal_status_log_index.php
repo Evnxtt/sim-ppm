@@ -13,18 +13,11 @@ return new class extends Migration
     {
         // Add the index if it doesn't exist
         if (Schema::hasTable('proposal_status_log')) {
-            // Check if the index exists and drop it if it's the incorrect one
-            try {
-                Schema::table('proposal_status_log', function (Blueprint $table) {
-                    $table->dropIndex(['proposal_id', 'noted_at']); // Drop incorrect index if it exists
-                });
-            } catch (\Exception $e) {
-                // Index didn't exist, that's fine
-            }
-            
             // Add the correct index
             Schema::table('proposal_status_log', function (Blueprint $table) {
-                $table->index(['proposal_id', 'created_at'], 'proposal_status_log_proposal_created_at_index');
+                if (!Schema::hasIndex('proposal_status_log', 'ix_psl_prop_time')) {
+                    $table->index(['proposal_id', 'noted_at'], 'ix_psl_prop_time');
+                }
             });
         }
     }
@@ -36,7 +29,7 @@ return new class extends Migration
     {
         if (Schema::hasTable('proposal_status_log')) {
             Schema::table('proposal_status_log', function (Blueprint $table) {
-                $table->dropIndex('proposal_status_log_proposal_created_at_index');
+                $table->dropIndex('ix_psl_prop_time');
             });
         }
     }

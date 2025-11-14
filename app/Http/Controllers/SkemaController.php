@@ -20,6 +20,10 @@ class SkemaController extends Controller
      */
     public function index(): View
     {
+        if (!auth()->user()->hasPermission('view_skema')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $skemas = SkemaHibah::with('kegiatan')->orderBy('nama_skema')->paginate(10);
         return view('skema.index', compact('skemas'));
     }
@@ -29,6 +33,10 @@ class SkemaController extends Controller
      */
     public function create(): View
     {
+        if (!auth()->user()->hasPermission('create_skema')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $kegiatans = Kegiatan::orderBy('nama')->get();
         $komponen_rabs = KomponenRab::orderBy('nama')->get();
         return view('skema.create', compact('kegiatans', 'komponen_rabs'));
@@ -39,6 +47,10 @@ class SkemaController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        if (!auth()->user()->hasPermission('create_skema')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $request->validate([
             'kegiatan_id' => 'required|exists:kegiatan,id',
             'nama_skema' => 'required|string|max:200',
@@ -79,6 +91,10 @@ class SkemaController extends Controller
      */
     public function show(SkemaHibah $skema): View
     {
+        if (!auth()->user()->hasPermission('view_skema')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $skema->load(['kegiatan', 'skemaKuota.prodi', 'skemaRabRule']);
         return view('skema.show', compact('skema'));
     }
@@ -88,6 +104,10 @@ class SkemaController extends Controller
      */
     public function edit(SkemaHibah $skema): View
     {
+        if (!auth()->user()->hasPermission('edit_skema')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $kegiatans = Kegiatan::orderBy('nama')->get();
         $komponen_rabs = KomponenRab::orderBy('nama')->get();
         $skema->load('skemaRabRule');
@@ -99,6 +119,10 @@ class SkemaController extends Controller
      */
     public function update(Request $request, SkemaHibah $skema): RedirectResponse
     {
+        if (!auth()->user()->hasPermission('edit_skema')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $request->validate([
             'kegiatan_id' => 'required|exists:kegiatan,id',
             'nama_skema' => 'required|string|max:200',
@@ -111,7 +135,7 @@ class SkemaController extends Controller
         ]);
 
         $skema->update($request->only([
-            'kegiatan_id', 'nama_skema', 'jenis', 'pagu_total', 
+            'kegiatan_id', 'nama_skema', 'jenis', 'pagu_total',
             'plafon_maks', 'min_anggota', 'max_anggota', 'status'
         ]));
 
@@ -142,6 +166,10 @@ class SkemaController extends Controller
      */
     public function destroy(SkemaHibah $skema): RedirectResponse
     {
+        if (!auth()->user()->hasPermission('delete_skema')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         // Check if skema has associated proposals
         if ($skema->proposals()->exists()) {
             return redirect()->route('skema.index')->with('error', 'Skema tidak dapat dihapus karena memiliki proposal terkait.');
@@ -157,6 +185,10 @@ class SkemaController extends Controller
      */
     public function kuota(SkemaHibah $skema): View
     {
+        if (!auth()->user()->hasPermission('view_skema_kuota')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $skema->load(['kegiatan', 'skemaKuota.prodi']);
         return view('skema.kuota', compact('skema'));
     }

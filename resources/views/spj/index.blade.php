@@ -9,7 +9,9 @@
             <div class="card shadow-sm">
                 <div class="card-header bg-white d-flex justify-content-between align-items-center">
                     <h6 class="mb-0">Daftar SPJ</h6>
-                    <a class="btn btn-sm btn-primary" href="{{ route('spj.create') }}">+ Tambah SPJ</a>
+                    @can('create_spj')
+                        <a class="btn btn-sm btn-primary" href="{{ route('spj.create') }}">+ Tambah SPJ</a>
+                    @endcan
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
@@ -57,9 +59,13 @@
                                     <td>
                                         <a href="{{ route('spj.show', $spj) }}" class="btn btn-sm btn-info">Lihat</a>
                                         @if($spj->status_verifikasi === 'draft')
-                                            <a href="{{ route('spj.edit', $spj) }}" class="btn btn-sm btn-primary">Edit</a>
+                                            @can('edit_spj')
+                                                <a href="{{ route('spj.edit', $spj) }}" class="btn btn-sm btn-primary">Edit</a>
+                                            @endcan
                                         @elseif($spj->status_verifikasi === 'submitted' && auth()->user()->hasAnyRole('admin', 'keuangan'))
-                                            <!-- Verification action buttons can be added here if needed -->
+                                            @can('validate_spj')
+                                                <!-- Verification action buttons can be added here if needed -->
+                                            @endcan
                                         @endif
                                     </td>
                                 </tr>

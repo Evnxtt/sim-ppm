@@ -20,11 +20,21 @@ class ProposalController extends Controller
      */
     public function index(): View
     {
-        $proposals = Proposal::with(['dosenKetua', 'skemaHibah', 'prodi'])
-            ->where('dosen_ketua_id', auth()->id())
-            ->orderBy('created_at', 'desc')
-            ->paginate(10);
-        
+        $user = auth()->user();
+
+        // If user has global view permission, show all proposals
+        if ($user->hasPermission('view_proposals')) {
+            $proposals = Proposal::with(['dosenKetua', 'skemaHibah', 'prodi'])
+                ->orderBy('created_at', 'desc')
+                ->paginate(10);
+        } else {
+            // Otherwise, only show user's own proposals
+            $proposals = Proposal::with(['dosenKetua', 'skemaHibah', 'prodi'])
+                ->where('dosen_ketua_id', $user->id)
+                ->orderBy('created_at', 'desc')
+                ->paginate(10);
+        }
+
         return view('proposal.index', compact('proposals'));
     }
 
@@ -33,10 +43,14 @@ class ProposalController extends Controller
      */
     public function create(): View
     {
+        if (!auth()->user()->hasPermission('create_proposals')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $kegiatans = Kegiatan::where('status', 'dibuka')->get();
         $skemas = SkemaHibah::with('kegiatan')->get();
         $prodies = Prodi::all();
-        
+
         return view('proposal.create', compact('kegiatans', 'skemas', 'prodies'));
     }
 
@@ -45,6 +59,10 @@ class ProposalController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        if (!auth()->user()->hasPermission('create_proposals')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $request->validate([
             'skema_hibah_id' => 'required|exists:skema_hibah,id',
             'judul' => 'required|string|max:300',

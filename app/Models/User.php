@@ -17,6 +17,7 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'email',
+        'password',       // Laravel's standard password field (will be processed by setPasswordAttribute)
         'password_hash',  // Original column name
         'nama_lengkap',   // Original column name
         'nip_nidn',
@@ -65,10 +66,12 @@ class User extends Authenticatable
         return $this->attributes['password_hash'];
     }
 
-    // Map Laravel's expected 'password' assignment to the original column
+    // Map Laravel's expected 'password' assignment to both original and standard columns
     public function setPasswordAttribute($value)
     {
-        $this->attributes['password_hash'] = bcrypt($value);
+        $hashedValue = bcrypt($value);
+        $this->attributes['password'] = $hashedValue;
+        $this->attributes['password_hash'] = $hashedValue;
     }
 
     /**
@@ -134,12 +137,22 @@ class User extends Authenticatable
     // Check if user has a specific permission
     public function hasPermission($permissionName)
     {
+        // Admin role should have access to everything
+        if ($this->hasRole('admin')) {
+            return true;
+        }
+
         return $this->permissions()->where('name', $permissionName)->exists();
     }
 
     // Check if user has any of the given permissions
     public function hasAnyPermission(...$permissions)
     {
+        // Admin role should have access to everything
+        if ($this->hasRole('admin')) {
+            return true;
+        }
+
         foreach ($permissions as $permission) {
             if ($this->hasPermission($permission)) {
                 return true;
@@ -151,6 +164,11 @@ class User extends Authenticatable
     // Check if user has all of the given permissions
     public function hasAllPermissions(...$permissions)
     {
+        // Admin role should have access to everything
+        if ($this->hasRole('admin')) {
+            return true;
+        }
+
         foreach ($permissions as $permission) {
             if (!$this->hasPermission($permission)) {
                 return false;

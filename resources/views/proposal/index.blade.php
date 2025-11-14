@@ -9,7 +9,9 @@
             <div class="card shadow-sm">
                 <div class="card-header bg-white d-flex justify-content-between align-items-center">
                     <h6 class="mb-0">Daftar Proposal</h6>
-                    <a class="btn btn-sm btn-primary" href="{{ route('proposal.create') }}">+ Buat Proposal</a>
+                    @can('create_proposals')
+                        <a class="btn btn-sm btn-primary" href="{{ route('proposal.create') }}">+ Buat Proposal</a>
+                    @endcan
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
@@ -51,27 +53,39 @@
                                     <td class="d-flex flex-wrap gap-1">
                                         <a class="btn btn-sm btn-outline-secondary" href="{{ route('proposal.show', $proposal) }}">Detail</a>
                                         @if($proposal->status === 'draft' || $proposal->status === 'revisi')
-                                            <a class="btn btn-sm btn-outline-primary" href="{{ route('proposal.edit', $proposal) }}">Edit</a>
+                                            @can('edit_proposals')
+                                                <a class="btn btn-sm btn-outline-primary" href="{{ route('proposal.edit', $proposal) }}">Edit</a>
+                                            @endcan
                                         @endif
                                         @if($proposal->status === 'draft' || $proposal->status === 'revisi')
-                                            <a class="btn btn-sm btn-outline-success" href="{{ route('proposal.members', $proposal) }}">Anggota</a>
-                                            <a class="btn btn-sm btn-outline-warning" href="{{ route('proposal.mitra', $proposal) }}">Mitra</a>
-                                            <a class="btn btn-sm btn-outline-dark" href="{{ route('proposal.rab', $proposal) }}">RAB</a>
+                                            @can('manage_proposal_members')
+                                                <a class="btn btn-sm btn-outline-success" href="{{ route('proposal.members', $proposal) }}">Anggota</a>
+                                            @endcan
+                                            @can('manage_proposal_mitra')
+                                                <a class="btn btn-sm btn-outline-warning" href="{{ route('proposal.mitra', $proposal) }}">Mitra</a>
+                                            @endcan
+                                            @can('manage_proposal_rab')
+                                                <a class="btn btn-sm btn-outline-dark" href="{{ route('proposal.rab', $proposal) }}">RAB</a>
+                                            @endcan
                                             @if($proposal->anggota->count() > 0 && $proposal->rabItems->count() > 0)
-                                                <form action="{{ route('proposal.submit', $proposal) }}" method="POST" class="d-inline">
-                                                    @csrf
-                                                    <button type="submit" class="btn btn-sm btn-success"
-                                                            onclick="return confirm('Yakin ingin mengajukan proposal ini?')">Submit</button>
-                                                </form>
+                                                @can('submit_proposals')
+                                                    <form action="{{ route('proposal.submit', $proposal) }}" method="POST" class="d-inline">
+                                                        @csrf
+                                                        <button type="submit" class="btn btn-sm btn-success"
+                                                                onclick="return confirm('Yakin ingin mengajukan proposal ini?')">Submit</button>
+                                                    </form>
+                                                @endcan
                                             @endif
                                         @endif
                                         @if($proposal->status === 'draft' || $proposal->status === 'revisi')
-                                            <form action="{{ route('proposal.destroy', $proposal) }}" method="POST" class="d-inline">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="btn btn-sm btn-outline-danger" 
-                                                        onclick="return confirm('Yakin ingin menghapus proposal ini?')">Hapus</button>
-                                            </form>
+                                            @can('delete_proposals')
+                                                <form action="{{ route('proposal.destroy', $proposal) }}" method="POST" class="d-inline">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                            onclick="return confirm('Yakin ingin menghapus proposal ini?')">Hapus</button>
+                                                </form>
+                                            @endcan
                                         @endif
                                     </td>
                                 </tr>

@@ -65,7 +65,7 @@ class UsersController extends Controller
         $userData = [
             'nama_lengkap' => $request->name,  // Map to the actual column name
             'email' => $request->email,
-            'password_hash' => bcrypt($request->password), // Hash directly
+            'password' => $request->password,  // This will trigger the setPasswordAttribute which handles hashing and sets password_hash
             'homebase_jurusan_id' => $request->homebase_jurusan_id,
             'prodi_id' => $request->prodi_id,
             'is_active' => $request->is_active ?? true,
@@ -130,7 +130,7 @@ class UsersController extends Controller
 
         // Update password if provided
         if ($request->filled('password')) {
-            $data['password_hash'] = bcrypt($request->password); // Hash directly
+            $data['password'] = $request->password;        // This will trigger setPasswordAttribute which handles hashing and sets password_hash
         }
 
         $user->update($data);

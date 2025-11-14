@@ -9,7 +9,9 @@
             <div class="card shadow-sm">
                 <div class="card-header bg-white d-flex justify-content-between align-items-center">
                     <h6 class="mb-0">Data Kegiatan</h6>
-                    <a class="btn btn-sm btn-primary" href="{{ route('kegiatan.create') }}">+ Tambah Kegiatan</a>
+                    @can('create_kegiatan')
+                        <a class="btn btn-sm btn-primary" href="{{ route('kegiatan.create') }}">+ Tambah Kegiatan</a>
+                    @endcan
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
@@ -31,8 +33,8 @@
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $kegiatan->nama }}</td>
                                     <td>{{ $kegiatan->tahun_anggaran }}</td>
-                                    <td>{{ $kegiatan->tanggal_mulai->format('d/m/Y') }}</td>
-                                    <td>{{ $kegiatan->tanggal_selesai->format('d/m/Y') }}</td>
+                                    <td>{{ $kegiatan->tanggal_mulai ? $kegiatan->tanggal_mulai->format('d/m/Y') : '-' }}</td>
+                                    <td>{{ $kegiatan->tanggal_selesai ? $kegiatan->tanggal_selesai->format('d/m/Y') : '-' }}</td>
                                     <td>
                                         <span class="badge
                                             @if($kegiatan->status === 'draft') bg-secondary
@@ -44,7 +46,9 @@
                                         ">{{ $kegiatan->status }}</span>
                                     </td>
                                     <td>
-                                        <a class="btn btn-sm btn-outline-primary" href="{{ route('kegiatan.edit', $kegiatan) }}">Edit</a>
+                                        @can('edit_kegiatan')
+                                            <a class="btn btn-sm btn-outline-primary" href="{{ route('kegiatan.edit', $kegiatan) }}">Edit</a>
+                                        @endcan
                                         @can('delete_kegiatan')
                                         <form action="{{ route('kegiatan.destroy', $kegiatan) }}" method="POST" class="d-inline">
                                             @csrf
@@ -74,7 +78,9 @@
             <div class="card shadow-sm mt-4">
                 <div class="card-header bg-white d-flex justify-content-between align-items-center">
                     <h6 class="mb-0">Data Skema Hibah</h6>
-                    <a class="btn btn-sm btn-primary" href="{{ route('skema.create') }}">+ Tambah Skema</a>
+                    @can('create_skema')
+                        <a class="btn btn-sm btn-primary" href="{{ route('skema.create') }}">+ Tambah Skema</a>
+                    @endcan
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
@@ -106,7 +112,9 @@
                                         </span>
                                     </td>
                                     <td>
-                                        <a class="btn btn-sm btn-outline-primary" href="{{ route('skema.edit', $skema) }}">Edit</a>
+                                        @can('edit_skema')
+                                            <a class="btn btn-sm btn-outline-primary" href="{{ route('skema.edit', $skema) }}">Edit</a>
+                                        @endcan
                                         @can('delete_skema')
                                         <form action="{{ route('skema.destroy', $skema) }}" method="POST" class="d-inline">
                                             @csrf

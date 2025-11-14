@@ -21,19 +21,33 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Get all existing permissions and define gates for them
-        $permissions = Permission::pluck('name')->toArray();
-        
-        foreach ($permissions as $permission) {
-            Gate::define($permission, function ($user) use ($permission) {
-                return $user->hasPermission($permission);
-            });
+        // Only load permissions if the table exists
+        if (class_exists('\App\Models\Permission') && $this->tableExists('permissions')) {
+            $permissions = \App\Models\Permission::pluck('name')->toArray();
+
+            foreach ($permissions as $permission) {
+                Gate::define($permission, function ($user) use ($permission) {
+                    return $user->hasPermission($permission);
+                });
+            }
         }
-        
+
         // As fallback, define a generic gate for any permission that might be checked
         Gate::before(function ($user, $ability) {
             // Check if the user has the specific permission
             return $user->hasPermission($ability);
         });
+    }
+
+    /**
+     * Check if a table exists in the database
+     */
+    private function tableExists($table): bool
+    {
+        try {
+            return \Illuminate\Support\Facades\Schema::hasTable($table);
+        } catch (\Exception $e) {
+            return false;
+        }
     }
 }

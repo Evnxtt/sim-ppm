@@ -24,12 +24,12 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @forelse($prodies as $prodi)
+                                @forelse($prodis as $prodi)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $prodi->kode }}</td>
                                     <td>{{ $prodi->nama }}</td>
-                                    <td>{{ $prodi->created_at->format('d/m/Y') }}</td>
+                                    <td>{{ $prodi->created_at ? $prodi->created_at->format('d/m/Y') : '-' }}</td>
                                     <td>
                                         <a class="btn btn-sm btn-outline-primary" href="{{ route('prodi.edit', $prodi) }}">Edit</a>
                                         @can('delete_prodi')
@@ -52,7 +52,7 @@
                     </div>
 
                     <div class="d-flex justify-content-center">
-                        {{ $prodies->links('vendor.pagination.bootstrap-5-sm') }}
+                        {{ $prodis->links('vendor.pagination.bootstrap-5-sm') }}
                     </div>
                 </div>
             </div>

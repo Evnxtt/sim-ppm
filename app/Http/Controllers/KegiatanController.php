@@ -16,6 +16,10 @@ class KegiatanController extends Controller
      */
     public function index(): View
     {
+        if (!auth()->user()->hasPermission('view_kegiatan')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $kegiatans = Kegiatan::orderBy('tahun_anggaran', 'desc')->orderBy('nama')->paginate(10);
         $skemas = \App\Models\SkemaHibah::with(['kegiatan'])->orderBy('nama_skema')->get();
         return view('kegiatan.index', compact('kegiatans', 'skemas'));
@@ -26,6 +30,10 @@ class KegiatanController extends Controller
      */
     public function create(): View
     {
+        if (!auth()->user()->hasPermission('create_kegiatan')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         return view('kegiatan.create');
     }
 
@@ -34,6 +42,10 @@ class KegiatanController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        if (!auth()->user()->hasPermission('create_kegiatan')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $request->validate([
             'nama' => 'required|string|max:200',
             'tahun_anggaran' => 'required|integer|min:1900|max:2100',
@@ -52,6 +64,10 @@ class KegiatanController extends Controller
      */
     public function edit(Kegiatan $kegiatan): View
     {
+        if (!auth()->user()->hasPermission('edit_kegiatan')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         return view('kegiatan.edit', compact('kegiatan'));
     }
 
@@ -60,6 +76,10 @@ class KegiatanController extends Controller
      */
     public function update(Request $request, Kegiatan $kegiatan): RedirectResponse
     {
+        if (!auth()->user()->hasPermission('edit_kegiatan')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $request->validate([
             'nama' => 'required|string|max:200',
             'tahun_anggaran' => 'required|integer|min:1900|max:2100',
@@ -78,6 +98,10 @@ class KegiatanController extends Controller
      */
     public function destroy(Kegiatan $kegiatan): RedirectResponse
     {
+        if (!auth()->user()->hasPermission('delete_kegiatan')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         // Check if kegiatan has associated skema_hibah
         if ($kegiatan->skemaHibah()->exists()) {
             return redirect()->route('kegiatan.index')->with('error', 'Kegiatan tidak dapat dihapus karena memiliki skema hibah terkait.');

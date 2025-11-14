@@ -47,23 +47,6 @@
                                 </div>
                             </div>
                         </div>
-                            <div class="col-md-6">
-                                <div class="mb-3">
-                                    <label class="form-label">Program Studi</label>
-                                    <select name="prodi_id" class="form-select @error('prodi_id') is-invalid @enderror">
-                                        <option value="">Pilih Program Studi</option>
-                                        @foreach($prodies as $prodi)
-                                            <option value="{{ $prodi->id }}" {{ old('prodi_id') == $prodi->id ? 'selected' : '' }}>
-                                                {{ $prodi->nama }} - {{ $prodi->jurusan->nama ?? '' }}
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                    @error('prodi_id')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                            </div>
-                        </div>
                         
                         <div class="row mb-3">
                             <div class="col-md-6">
@@ -120,7 +103,9 @@
                         
                         <div class="d-flex justify-content-between">
                             <a class="btn btn-secondary" href="{{ route('proposal.index') }}">Batal</a>
-                            <button type="submit" class="btn btn-primary">Simpan & Lanjut ke Langkah Selanjutnya</button>
+                            @can('create_proposals')
+                                <button type="submit" class="btn btn-primary">Simpan & Lanjut ke Langkah Selanjutnya</button>
+                            @endcan
                         </div>
                     </form>
                 </div>

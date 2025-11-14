@@ -17,6 +17,10 @@ class ProdiController extends Controller
      */
     public function index(): View
     {
+        if (!auth()->user()->hasPermission('view_prodi')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $prodis = Prodi::with('jurusan')->orderBy('nama')->paginate(10);
         return view('master.prodi.index', compact('prodis'));
     }
@@ -26,6 +30,10 @@ class ProdiController extends Controller
      */
     public function create(): View
     {
+        if (!auth()->user()->hasPermission('create_prodi')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $jurusans = Jurusan::orderBy('nama')->get();
         return view('master.prodi.create', compact('jurusans'));
     }
@@ -35,6 +43,10 @@ class ProdiController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        if (!auth()->user()->hasPermission('create_prodi')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $request->validate([
             'jurusan_id' => 'required|exists:jurusan,id',
             'kode' => 'required|string|max:10|unique:prodi',
@@ -52,6 +64,10 @@ class ProdiController extends Controller
      */
     public function edit(Prodi $prodi): View
     {
+        if (!auth()->user()->hasPermission('edit_prodi')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $jurusans = Jurusan::orderBy('nama')->get();
         return view('master.prodi.edit', compact('prodi', 'jurusans'));
     }
@@ -61,6 +77,10 @@ class ProdiController extends Controller
      */
     public function update(Request $request, Prodi $prodi): RedirectResponse
     {
+        if (!auth()->user()->hasPermission('edit_prodi')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $request->validate([
             'jurusan_id' => 'required|exists:jurusan,id',
             'kode' => 'required|string|max:10|unique:prodi,kode,' . $prodi->id,
@@ -78,6 +98,10 @@ class ProdiController extends Controller
      */
     public function destroy(Prodi $prodi): RedirectResponse
     {
+        if (!auth()->user()->hasPermission('delete_prodi')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         // Check if prodi is used by any users or proposals
         if ($prodi->users()->exists() || $prodi->proposals()->exists() || $prodi->skemaKuota()->exists()) {
             return redirect()->route('prodi.index')->with('error', 'Program Studi tidak dapat dihapus karena sedang digunakan.');

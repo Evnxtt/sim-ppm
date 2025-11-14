@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php artisan tinker --execute=\"echo DB::select(''SHOW TABLES LIKE \"\"sessions\"\"'')[0] ?? ''Table not found'';\")",
+      "Bash(mysql:*)",
+      "Bash(php artisan:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

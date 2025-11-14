@@ -12,7 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('kontrak', function (Blueprint $table) {
-            $table->string('status')->default('pending'); // You can change the default value as needed
+            if (!Schema::hasColumn('kontrak', 'status')) {
+                $table->string('status')->default('pending'); // You can change the default value as needed
+            }
         });
     }
 

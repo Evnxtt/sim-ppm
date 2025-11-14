@@ -92,7 +92,9 @@
                                 <td>{{ number_format($proposal->total_usulan ?? 0, 0, ',', '.') }}</td>
                                 <td>{{ number_format($proposal->skemaHibah->plafon_maks ?? 0, 0, ',', '.') }}</td>
                                 <td>
-                                    <a class="btn btn-sm btn-primary" href="{{ route('kontrak.create') }}?proposal_id={{ $proposal->id }}">Buat</a>
+                                    @can('create_kontrak')
+                                        <a class="btn btn-sm btn-primary" href="{{ route('kontrak.create') }}?proposal_id={{ $proposal->id }}">Buat</a>
+                                    @endcan
                                 </td>
                             </tr>
                         @empty

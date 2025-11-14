@@ -89,4 +89,13 @@ class DashboardController extends Controller
         
         return response()->json($data);
     }
+
+    /**
+     * Display the reports page.
+     */
+    public function reports(): View
+    {
+        // This method will be accessible through the permission middleware
+        return view('report.index');
+    }
 }

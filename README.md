@@ -1,59 +1,100 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SIM-PPM - Sistem Informasi Manajemen Program dan Kegiatan
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+SIM-PPM adalah aplikasi berbasis web yang dibangun dengan Laravel untuk mengelola pengajuan hibah/pendanaan penelitian dan pengabdian kepada masyarakat di lingkungan perguruan tinggi.
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Master Data**: Manajemen jurusan, program studi, kegiatan, dan skema hibah
+- **Workflow Proposal**: Sistem pengajuan proposal dengan workflow verifikasi, review, dan seleksi
+- **Manajemen Kontrak**: Pengelolaan kontrak kerjasama dan termin pembayaran
+- **Sistem Keuangan**: Pengelolaan pencairan dana dan SPJ
+- **Monitoring & Evaluasi**: Sistem pelaporan dan evaluasi pelaksanaan program
+- **RBAC System**: Sistem Role Based Access Control dengan 136 permission berbeda
+- **Laporan**: Berbagai jenis laporan untuk kebutuhan administrasi dan evaluasi
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Teknologi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Laravel 12
+- PHP 8.2+
+- MySQL
+- Bootstrap 5
+- JavaScript
 
-## Learning Laravel
+## Persyaratan Sistem
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- PHP 8.2 atau lebih tinggi
+- Composer
+- MySQL/MariaDB
+- Web server (Apache/Nginx)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Instalasi
 
-## Laravel Sponsors
+1. Clone repository ini:
+   ```bash
+   git clone <url-repository>
+   cd sim-ppm
+   ```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+2. Install dependensi:
+   ```bash
+   composer install
+   npm install
+   ```
 
-### Premium Partners
+3. Salin file environment dan sesuaikan konfigurasi database:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+4. Jalankan migrasi database dan seeding data awal:
+   ```bash
+   php artisan migrate --seed
+   ```
 
-## Contributing
+5. Jalankan aplikasi:
+   ```bash
+   php artisan serve
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Konfigurasi Database
 
-## Code of Conduct
+Edit file `.env` sesuaikan dengan konfigurasi database lokal Anda:
+```
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=nama_database_anda
+DB_USERNAME=username_database
+DB_PASSWORD=password_database
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Login Default
 
-## Security Vulnerabilities
+- **Admin**: `admin@polman.ac.id` / `admin`
+- **Ketua Tim**: `ketua@polman.ac.id` / `password`
+- **Anggota Tim**: `anggota@polman.ac.id` / `password`
+- **Reviewer**: `review1@polman.ac.id` / `password`
+- **Keuangan**: `keu@polman.ac.id` / `password`
+- **Pimpinan**: `pimpinan@polman.ac.id` / `password`
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Struktur Hak Akses
 
-## License
+Aplikasi ini menggunakan sistem RBAC (Role Based Access Control) yang kuat dengan:
+- 7 role berbeda (admin, manajer_skema, verifikator, reviewer, pimpinan, keuangan, dosen)
+- 136 permission yang mengatur akses ke setiap fitur
+- Otentikasi dan otorisasi yang ketat untuk setiap fitur
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Kontribusi
+
+Kami menyambut kontribusi dari komunitas. Silakan fork repository ini dan kirim pull request untuk perbaikan atau fitur baru.
+
+## Lisensi
+
+Project ini dilisensikan di bawah MIT License.
+
+## Catatan Pengembangan
+
+- Aplikasi ini dibangun untuk kebutuhan internal institusi pendidikan tinggi
+- Didesain dengan arsitektur modular untuk skalabilitas
+- Memiliki sistem permission yang sangat fleksibel dan terperinci

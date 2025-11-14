@@ -16,6 +16,10 @@ class JurusanController extends Controller
      */
     public function index(): View
     {
+        if (!auth()->user()->hasPermission('view_jurusan')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $jurusans = Jurusan::orderBy('nama')->paginate(10);
         return view('master.jurusan.index', compact('jurusans'));
     }
@@ -25,6 +29,10 @@ class JurusanController extends Controller
      */
     public function create(): View
     {
+        if (!auth()->user()->hasPermission('create_jurusan')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         return view('master.jurusan.create');
     }
 
@@ -33,6 +41,10 @@ class JurusanController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        if (!auth()->user()->hasPermission('create_jurusan')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $request->validate([
             'kode' => 'required|string|max:10|unique:jurusan',
             'nama' => 'required|string|max:100',
@@ -48,6 +60,10 @@ class JurusanController extends Controller
      */
     public function edit(Jurusan $jurusan): View
     {
+        if (!auth()->user()->hasPermission('edit_jurusan')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         return view('master.jurusan.edit', compact('jurusan'));
     }
 
@@ -56,6 +72,10 @@ class JurusanController extends Controller
      */
     public function update(Request $request, Jurusan $jurusan): RedirectResponse
     {
+        if (!auth()->user()->hasPermission('edit_jurusan')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         $request->validate([
             'kode' => 'required|string|max:10|unique:jurusan,kode,' . $jurusan->id,
             'nama' => 'required|string|max:100',
@@ -71,6 +91,10 @@ class JurusanController extends Controller
      */
     public function destroy(Jurusan $jurusan): RedirectResponse
     {
+        if (!auth()->user()->hasPermission('delete_jurusan')) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        }
+
         // Check if jurusan is used by any prodi or user
         if ($jurusan->prodi()->exists() || $jurusan->users()->exists()) {
             return redirect()->route('jurusan.index')->with('error', 'Jurusan tidak dapat dihapus karena sedang digunakan.');

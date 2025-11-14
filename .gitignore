@@ -1,24 +1,203 @@
-*.log
-.DS_Store
+# Environment
 .env
 .env.backup
-.env.production
-.phpactor.json
-.phpunit.result.cache
-/.fleet
-/.idea
-/.nova
-/.phpunit.cache
-/.vscode
-/.zed
-/auth.json
-/node_modules
-/public/build
-/public/hot
-/public/storage
-/storage/*.key
-/storage/pail
-/vendor
-Homestead.json
-Homestead.yaml
+.env.local
+.env.*.local
+
+# Laravel
+bootstrap/cache/
+storage/logs/
+storage/framework/
+public/storage
+*.key
+
+# Composer
+vendor/
+
+# Framework
+/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
 Thumbs.db
+
+# Logs
+*.log
+
+# Database
+database/seeders/*.sql
+database/factories/*.sql
+
+# Temporary files
+tmp/
+temp/
+
+# PHP
+.php_cs.cache
+.php_cs.dist.cache
+.php_cs.cache.php
+
+# Coverage
+coverage/
+*.gcov
+*.profraw
+
+# Production
+public/hot
+public/_nuxt/
+public/build/
+
+# Archives
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+# Other
+.git/
+.gitignore
+README.md
+composer.phar
+artisan
+server.php
+
+# Testing
+.phpunit.result.cache
+.phpunit.xml
+.phpunit
+.phpunit.xml.dist
+
+# Browser-sync
+.browser-sync*
+
+# Laravel specific
+compiled.php
+public/js/app.js
+public/js/app.js.map
+public/css/app.css
+public/css/app.css.map
+public/mix-manifest.json
+
+# Laravel Passport
+storage/oauth-private.key
+storage/oauth-public.key
+
+# Laravel Sanctum
+sanctum-*.json
+
+# Cache
+cache/
+.cache/
+
+# Logs
+logs/
+
+# Production builds
+public/build/
+public/mix-manifest.json
+
+# IDE specific
+.vs/
+*.user
+*.useros
+.svn/
+
+# PHPStorm
+*.orig
+*.rej
+*.swp
+*.swo
+*~
+.\#*
+
+# Vim
+._*
+.sw[a-p]
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+
+# Linux
+*~
+*.swp
+*.swo
+*#
+*.tmp
+*.temp
+
+# Package manager lock files
+composer.lock
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+
+# Local development settings
+config/local.php
+config/testing.php
+
+# Database dump
+*.sql
+*.sql.gz
+*.dump
+*.dump.gz
+
+# Backup files
+*.bak
+*.backup
+*.old
+backup_*
+
+# Temporary uploads
+storage/app/tmp/
+storage/app/temp/
+
+# Error logs specific to Laravel
+storage/logs/laravel-*.log
+
+# Session files
+storage/framework/sessions/*
+
+# Compiled views (avoid committing compiled views)
+bootstrap/cache/views/*.php
+
+# Cache metadata
+.cache
+
+# IDE temporary files which store a copy of the DB schema
+.idea/dataSources.ids
+.idea/dataSources.local.xml
+.idea/dataSources.xml
+.idea/sqlDataSources.xml
+.idea/dynamicResources.xml
+.idea/dbnavigator.xml
+
+# Laravel packages that might create local config
+livewire/manifest.php

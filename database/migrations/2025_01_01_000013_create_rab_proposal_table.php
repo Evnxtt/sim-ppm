@@ -15,7 +15,6 @@ return new class extends Migration
             $table->string('uraian', 255);
             $table->decimal('qty', 10, 2)->default(1.00);
             $table->decimal('harga_satuan', 16, 2)->default(0.00);
-            $table->decimal('subtotal', 16, 2);
             $table->timestamps();
         });
     }

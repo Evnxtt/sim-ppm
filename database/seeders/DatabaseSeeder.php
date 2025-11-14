@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -16,16 +15,17 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            RoleSeeder::class,
-            PermissionSeeder::class,
-            AdminUserSeeder::class,
-        ]);
-
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            PermissionTableSeeder::class,      // Create all permissions first
+            RolesTableSeeder::class,           // Create roles second
+            PermissionSeeder::class,           // Assign default permissions to roles (except admin)
+            AdminRolePermissionSeeder::class,  // Assign ALL permissions specifically to admin role (override)
+            JurusanProdiTableSeeder::class,    // Create master data: departments and programs
+            KomponenRabTableSeeder::class,     // Create RAB components
+            KegiatanSkemaTableSeeder::class,   // Create activities and schemes
+            MitraTableSeeder::class,           // Create partner organizations
+            UsersTableSeeder::class,           // Create users (with proper password handling)
+            UserRolesTableSeeder::class,       // Assign roles to users
+            UpdateUserPasswordSeeder::class,   // Ensure all users have proper passwords in both fields
         ]);
     }
 }

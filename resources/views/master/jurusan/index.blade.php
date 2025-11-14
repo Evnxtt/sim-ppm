@@ -9,7 +9,9 @@
             <div class="card shadow-sm">
                 <div class="card-header bg-white d-flex justify-content-between align-items-center">
                     <h6 class="mb-0">Data Jurusan</h6>
-                    <a class="btn btn-sm btn-primary" href="{{ route('jurusan.create') }}">+ Tambah Jurusan</a>
+                    @can('create_jurusan')
+                        <a class="btn btn-sm btn-primary" href="{{ route('jurusan.create') }}">+ Tambah Jurusan</a>
+                    @endcan
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
@@ -29,7 +31,7 @@
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $jurusan->kode }}</td>
                                     <td>{{ $jurusan->nama }}</td>
-                                    <td>{{ $jurusan->created_at->format('d/m/Y') }}</td>
+                                    <td>{{ $jurusan->created_at ? $jurusan->created_at->format('d/m/Y') : '-' }}</td>
                                     <td>
                                         <a class="btn btn-sm btn-outline-primary" href="{{ route('jurusan.edit', $jurusan) }}">Edit</a>
                                         @can('delete_jurusan')
