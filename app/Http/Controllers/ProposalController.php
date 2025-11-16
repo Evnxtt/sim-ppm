@@ -21,19 +21,33 @@ class ProposalController extends Controller
     public function index(): View
     {
         $user = auth()->user();
+        $search = request('search');
 
         // If user has global view permission, show all proposals
         if ($user->hasPermission('view_proposals')) {
-            $proposals = Proposal::with(['dosenKetua', 'skemaHibah', 'prodi'])
-                ->orderBy('created_at', 'desc')
-                ->paginate(10);
+            $query = Proposal::with(['dosenKetua', 'skemaHibah', 'prodi']);
         } else {
             // Otherwise, only show user's own proposals
-            $proposals = Proposal::with(['dosenKetua', 'skemaHibah', 'prodi'])
-                ->where('dosen_ketua_id', $user->id)
-                ->orderBy('created_at', 'desc')
-                ->paginate(10);
+            $query = Proposal::with(['dosenKetua', 'skemaHibah', 'prodi'])
+                ->where('dosen_ketua_id', $user->id);
         }
+
+        // Apply search filter if provided
+        if ($search) {
+            $query->where(function($q) use ($search) {
+                $q->where('kode', 'LIKE', "%{$search}%")
+                  ->orWhere('judul', 'LIKE', "%{$search}%")
+                  ->orWhereHas('skemaHibah', function($q2) use ($search) {
+                      $q2->where('nama_skema', 'LIKE', "%{$search}%");
+                  })
+                  ->orWhereHas('dosenKetua', function($q2) use ($search) {
+                      $q2->where('nama_lengkap', 'LIKE', "%{$search}%");
+                  });
+            });
+        }
+
+        $proposals = $query->orderBy('created_at', 'desc')
+            ->paginate(10);
 
         return view('proposal.index', compact('proposals'));
     }

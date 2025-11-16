@@ -2,49 +2,76 @@
 
 @section('title', 'Edit SPJ')
 
+@section('breadcrumb')
+    <li class="breadcrumb-item"><a href="#">Pelaksanaan</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('spj.index') }}">SPJ</a></li>
+    <li class="breadcrumb-item active">Edit</li>
+@endsection
+
 @section('content')
-<div class="container">
-    <div class="row">
-        <div class="col-md-8">
-            <div class="card shadow-sm">
-                <div class="card-header bg-white">
-                    <h6 class="mb-0">Edit Surat Pertanggungjawaban (SPJ)</h6>
+<div class="row">
+    <div class="col-md-12">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <div class="caption">
+                    <i class="ti-files me-1"></i> Edit Surat Pertanggungjawaban (SPJ)
                 </div>
-                <div class="card-body">
-                    <form action="{{ route('spj.update', $spj) }}" method="POST">
-                        @csrf
-                        @method('PUT')
-                        <div class="mb-3">
-                            <label for="kontrak_id" class="form-label">Kontrak</label>
-                            <select class="form-select" id="kontrak_id" name="kontrak_id" required>
-                                <option value="">Pilih kontrak...</option>
-                                @foreach($kontraks as $kontrak)
-                                <option value="{{ $kontrak->id }}" {{ $spj->kontrak_id == $kontrak->id ? 'selected' : '' }}>{{ $kontrak->nomor }} - {{ $kontrak->proposal->judul ?? 'N/A' }}</option>
-                                @endforeach
-                            </select>
+            </div>
+            <div class="card-body">
+                @if($errors->any())
+                    <div class="alert alert-danger">
+                        <ul class="mb-0 ps-4">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form action="{{ route('spj.update', $spj) }}" method="POST">
+                    @csrf
+                    @method('PUT')
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="kontrak_id" class="form-label">Kontrak <span class="text-danger">*</span></label>
+                                <select class="form-select" id="kontrak_id" name="kontrak_id" required>
+                                    <option value="">Pilih kontrak...</option>
+                                    @foreach($kontraks as $kontrak)
+                                    <option value="{{ $kontrak->id }}" {{ $spj->kontrak_id == $kontrak->id ? 'selected' : '' }}>{{ $kontrak->nomor }} - {{ $kontrak->proposal->judul ?? 'N/A' }}</option>
+                                    @endforeach
+                                </select>
+                                <small class="form-text text-muted">Pilih kontrak terkait SPJ</small>
+                            </div>
                         </div>
 
-                        <div class="mb-3">
-                            <label for="termin_id" class="form-label">Termin (opsional)</label>
-                            <select class="form-select" id="terminSel" name="termin_id">
-                                <option value="">Pilih kontrak terlebih dahulu</option>
-                                @if($spj->kontrak_id)
-                                    @foreach($spj->kontrak->termin as $termin)
-                                        <option value="{{ $termin->id }}" {{ $spj->termin_id == $termin->id ? 'selected' : '' }}>
-                                            Termin {{ $termin->termin_no }} (Rp {{ number_format($termin->nilai, 0, ',', '.') }})
-                                        </option>
-                                    @endforeach
-                                @endif
-                            </select>
-                            <small class="text-muted">Pilih kontrak terlebih dahulu untuk menampilkan termin yang tersedia</small>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="termin_id" class="form-label">Termin (opsional)</label>
+                                <select class="form-select" id="terminSel" name="termin_id">
+                                    <option value="">Pilih kontrak terlebih dahulu</option>
+                                    @if($spj->kontrak_id)
+                                        @foreach($spj->kontrak->termin as $termin)
+                                            <option value="{{ $termin->id }}" {{ $spj->termin_id == $termin->id ? 'selected' : '' }}>
+                                                Termin {{ $termin->termin_no }} (Rp {{ number_format($termin->nilai, 0, ',', '.') }})
+                                            </option>
+                                        @endforeach
+                                    @endif
+                                </select>
+                                <small class="form-text text-muted">Pilih termin terkait (jika SPJ untuk termin tertentu)</small>
+                            </div>
                         </div>
-                        
-                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                            <a href="{{ route('spj.index') }}" class="btn btn-secondary">Kembali</a>
-                            <button type="submit" class="btn btn-primary">Update</button>
-                        </div>
-                    </form>
-                </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{{ route('spj.index') }}" class="btn btn-secondary">
+                            <i class="ti-arrow-left me-1"></i> Kembali
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="ti-check me-1"></i> Update SPJ
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
@@ -59,7 +86,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function initializeTerminOptions() {
         const currentKontrakId = kontrakSelect.value;
         const currentTerminId = "{{ $spj->termin_id }}";
-        
+
         if(currentKontrakId) {
             // Fetch termin options for selected contract
             fetch(`/api/kontrak/${currentKontrakId}/termin`)
@@ -67,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 .then(termins => {
                     // Clear all options except the first one
                     terminSelect.innerHTML = '<option value="">Pilih termin...</option>';
-                    
+
                     if (termins.length > 0) {
                         termins.forEach(termin => {
                             const option = document.createElement('option');
@@ -94,10 +121,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     kontrakSelect.addEventListener('change', function() {
         const kontrakId = this.value;
-        
+
         // Clear termin options
         terminSelect.innerHTML = '<option value="">Pilih termin...</option>';
-        
+
         if (kontrakId) {
             // Fetch termin options for selected contract
             fetch(`/api/kontrak/${kontrakId}/termin`)

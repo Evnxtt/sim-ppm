@@ -21,6 +21,26 @@ class SpjItem extends Model
         'bukti_uri',
     ];
 
+    /**
+     * The "booting" method of the model.
+     */
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($model) {
+            if (empty($model->total)) {
+                $model->total = $model->qty * $model->harga_satuan;
+            }
+        });
+
+        static::updating(function ($model) {
+            if (empty($model->total)) {
+                $model->total = $model->qty * $model->harga_satuan;
+            }
+        });
+    }
+
     // Relationship to spj
     public function spj()
     {

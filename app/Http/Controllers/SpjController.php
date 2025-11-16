@@ -219,7 +219,7 @@ class SpjController extends Controller
     public function addItem(Request $request, Spj $spj): RedirectResponse
     {
         $this->authorizeSpjAccess($spj);
-        
+
         $request->validate([
             'uraian' => 'required|string',
             'qty' => 'required|numeric|min:0.01',
@@ -228,12 +228,16 @@ class SpjController extends Controller
             'tanggal' => 'required|date',
         ]);
 
-        // Create SPJ item without total (it's a generated column)
+        // Calculate total
+        $total = $request->qty * $request->harga_satuan;
+
+        // Create SPJ item
         $spjItem = SpjItem::create([
             'spj_id' => $spj->id,
             'uraian' => $request->uraian,
             'qty' => $request->qty,
             'harga_satuan' => $request->harga_satuan,
+            'total' => $total,
             'bukti_uri' => $request->bukti_uri,
         ]);
 

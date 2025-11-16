@@ -2,6 +2,12 @@
 
 @section('title', 'Data Skema Hibah')
 
+@section('breadcrumb')
+    <li class="breadcrumb-item"><a href="#">Master Data</a></li>
+    <li class="breadcrumb-item"><a href="{{ route('skema.index') }}">Skema Hibah</a></li>
+    <li class="breadcrumb-item active">Index</li>
+@endsection
+
 @section('content')
 <div class="container">
     <div class="row">
@@ -9,7 +15,7 @@
             <div class="card shadow-sm">
                 <div class="card-header bg-white d-flex justify-content-between align-items-center">
                     <h6 class="mb-0">Data Skema Hibah</h6>
-                    <a class="btn btn-sm btn-primary" href="{{ route('skema.create') }}">+ Tambah Skema</a>
+                    <a class="btn btn-sm btn-primary" href="{{ route('skema.create') }}"><i class="ti-plus me-1"></i>Tambah Skema</a>
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">

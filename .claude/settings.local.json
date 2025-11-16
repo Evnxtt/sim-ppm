@@ -3,7 +3,10 @@
     "allow": [
       "Bash(php artisan tinker --execute=\"echo DB::select(''SHOW TABLES LIKE \"\"sessions\"\"'')[0] ?? ''Table not found'';\")",
       "Bash(mysql:*)",
-      "Bash(php artisan:*)"
+      "Bash(php artisan:*)",
+      "Bash(test:*)",
+      "Bash(cp:*)",
+      "Bash(mkdir:*)"
     ],
     "deny": [],
     "ask": []

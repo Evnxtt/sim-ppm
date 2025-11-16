@@ -2,63 +2,72 @@
 
 @section('title', 'Monitoring & Evaluasi')
 
-@section('content')
-<div class="container">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="card shadow-sm">
-                <div class="card-header bg-white d-flex justify-content-between align-items-center">
-                    <h6 class="mb-0">Monitoring & Evaluasi Proposal</h6>
-                </div>
-                <div class="card-body">
-                    <div class="table-responsive">
-                        <table class="table table-striped table-hover align-middle">
-                            <thead>
-                                <tr>
-                                    <th>No</th>
-                                    <th>Judul Proposal</th>
-                                    <th>Nama Ketua</th>
-                                    <th>Skema Hibah</th>
-                                    <th>Status</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse($proposals as $index => $proposal)
-                                <tr>
-                                    <td>{{ $index + 1 }}</td>
-                                    <td>{{ $proposal->judul ?? 'N/A' }}</td>
-                                    <td>{{ $proposal->dosenKetua->name ?? 'N/A' }}</td>
-                                    <td>{{ $proposal->skemaHibah->nama ?? 'N/A' }}</td>
-                                    <td>
-                                        <span class="badge 
-                                            @if($proposal->status === 'dikontrak') bg-warning
-                                            @elseif($proposal->status === 'berjalan') bg-success
-                                            @elseif($proposal->status === 'monev') bg-info
-                                            @else bg-secondary
-                                            @endif
-                                        ">{{ $proposal->status_label }}</span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex gap-2">
-                                            <a href="{{ route('monev.logbook', $proposal) }}" class="btn btn-outline-primary btn-sm">Logbook</a>
-                                            <a href="{{ route('monev.laporan', $proposal) }}" class="btn btn-outline-info btn-sm">Laporan</a>
-                                        </div>
-                                    </td>
-                                </tr>
-                                @empty
-                                <tr>
-                                    <td colspan="6" class="text-muted text-center">Tidak ada data evaluasi.</td>
-                                </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
+@section('breadcrumb')
+    <li class="breadcrumb-item"><a href="#">Monitoring</a></li>
+    <li class="breadcrumb-item active">Evaluasi</li>
+@endsection
 
-                    <div class="d-flex justify-content-center">
-                        {{ $proposals->links() }}
-                    </div>
+@section('content')
+<div class="row">
+    <div class="col-md-12">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <div class="caption">
+                    <i class="ti-stats-up"></i> Monitoring & Evaluasi Proposal
                 </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th scope="col">No</th>
+                                <th scope="col">Judul Proposal</th>
+                                <th scope="col">Nama Ketua</th>
+                                <th scope="col">Skema Hibah</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($proposals as $index => $proposal)
+                            <tr>
+                                <td>{{ $index + 1 }}</td>
+                                <td style="max-width: 200px;">
+                                    <div class="text-truncate" title="{{ $proposal->judul ?? 'N/A' }}">{{ $proposal->judul ?? 'N/A' }}</div>
+                                </td>
+                                <td>{{ $proposal->dosenKetua->name ?? 'N/A' }}</td>
+                                <td>{{ $proposal->skemaHibah->nama ?? 'N/A' }}</td>
+                                <td>
+                                    <span class="badge
+                                        @if($proposal->status === 'dikontrak') bg-warning 
+                                        @elseif($proposal->status === 'berjalan') bg-success
+                                        @elseif($proposal->status === 'monev') bg-info
+                                        @else bg-secondary text-white
+                                        @endif
+                                    ">{{ $proposal->status_label }}</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-wrap gap-1">
+                                        <a class="btn btn-sm btn-outline-primary" href="{{ route('monev.logbook', $proposal) }}" title="Logbook"><i class="ti-book"></i></a>
+                                        <a class="ml-2 btn btn-sm btn-outline-warning" href="{{ route('monev.laporan', $proposal) }}" title="Laporan"><i class="ti-files"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                            @empty
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">Tidak ada data evaluasi.</td>
+                            </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+
+                <nav aria-label="Page navigation">
+                    <div class="d-flex justify-content-end">
+                        {{ $proposals->links('vendor.pagination.bootstrap-5-sm') }}
+                    </div>
+                </nav>
             </div>
         </div>
     </div>

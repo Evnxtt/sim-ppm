@@ -83,7 +83,7 @@ class SkemaController extends Controller
             SkemaRabRule::create($data);
         }
 
-        return redirect()->route('skema.index')->with('success', 'Skema hibah berhasil ditambahkan.');
+        return redirect()->route('kegiatan.index')->with('success', 'Skema hibah berhasil ditambahkan.');
     }
 
     /**
@@ -158,7 +158,7 @@ class SkemaController extends Controller
             );
         }
 
-        return redirect()->route('skema.index')->with('success', 'Skema hibah berhasil diperbarui.');
+        return redirect()->route('kegiatan.index')->with('success', 'Skema hibah berhasil diperbarui.');
     }
 
     /**
@@ -172,12 +172,12 @@ class SkemaController extends Controller
 
         // Check if skema has associated proposals
         if ($skema->proposals()->exists()) {
-            return redirect()->route('skema.index')->with('error', 'Skema tidak dapat dihapus karena memiliki proposal terkait.');
+            return redirect()->route('kegiatan.index')->with('error', 'Skema tidak dapat dihapus karena memiliki proposal terkait.');
         }
 
         $skema->delete();
 
-        return redirect()->route('skema.index')->with('success', 'Skema hibah berhasil dihapus.');
+        return redirect()->route('kegiatan.index')->with('success', 'Skema hibah berhasil dihapus.');
     }
 
     /**

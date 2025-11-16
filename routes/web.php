@@ -21,7 +21,7 @@ Route::get('/', function () {
     if (auth()->check()) {
         return redirect()->route('dashboard');
     }
-    return view('welcome');
+    return redirect()->route('login');
 });
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
@@ -119,6 +119,9 @@ Route::middleware('auth')->group(function () {
     Route::match(['get', 'post'], '/seleksi/rev-nilai/{penugasan}', [SeleksiController::class, 'revNilai'])
         ->middleware('can:review_proposals')
         ->name('seleksi.rev_nilai');
+    Route::get('/seleksi/rev-lihat/{penugasan}', [SeleksiController::class, 'revLihat'])
+        ->middleware('can:review_proposals')
+        ->name('seleksi.rev_lihat');
 
     // Pleno decision
     Route::get('/seleksi/pleno', [SeleksiController::class, 'plenoIndex'])
@@ -230,7 +233,39 @@ Route::middleware('auth')->group(function () {
         ->name('luaran.planned.add');
 
     // Report routes
-    Route::get('/report', [DashboardController::class, 'reports'])->middleware('can:view_reports')->name('report.index');
+    Route::get('/report', [App\Http\Controllers\ReportController::class, 'index'])->middleware('can:view_reports')->name('report.index');
+
+    // Report specific routes
+    Route::get('/report/proposal', [App\Http\Controllers\ReportController::class, 'proposal'])->middleware('can:view_reports')->name('report.proposal');
+    Route::get('/report/keuangan', [App\Http\Controllers\ReportController::class, 'keuangan'])->middleware('can:view_reports')->name('report.keuangan');
+    Route::get('/report/progres', [App\Http\Controllers\ReportController::class, 'progres'])->middleware('can:view_reports')->name('report.progres');
+    Route::get('/report/luaran', [App\Http\Controllers\ReportController::class, 'luaran'])->middleware('can:view_reports')->name('report.luaran');
+    Route::get('/report/rekonsiliasi', [App\Http\Controllers\ReportController::class, 'rekonsiliasi'])->middleware('can:view_reports')->name('report.rekonsiliasi');
+
+    // Report export routes - PDF
+    Route::get('/report/proposal/pdf', [App\Http\Controllers\ReportController::class, 'exportProposalToPdf'])->middleware('can:view_reports')->name('report.proposal.pdf');
+    Route::get('/report/proposal/detail/{proposal}/pdf', [App\Http\Controllers\ReportController::class, 'exportProposalDetailToPdf'])->middleware('can:view_reports')->name('report.proposal.detail.pdf');
+    Route::get('/report/proposal/detail/{proposal}/excel', [App\Http\Controllers\ReportController::class, 'exportProposalDetailToExcel'])->middleware('can:view_reports')->name('report.proposal.detail.excel');
+    Route::get('/report/proposal/single/{proposal}/pdf', [App\Http\Controllers\ReportController::class, 'exportProposalDetailToPdf'])->middleware('can:view_reports')->name('report.proposal.single.pdf');
+    Route::get('/report/proposal/single/{proposal}/excel', [App\Http\Controllers\ReportController::class, 'exportSingleProposalToExcel'])->middleware('can:view_reports')->name('report.proposal.single.excel');
+    Route::get('/report/keuangan/pdf', [App\Http\Controllers\ReportController::class, 'exportKeuanganToPdf'])->middleware('can:view_reports')->name('report.keuangan.pdf');
+    Route::get('/report/progres/pdf', [App\Http\Controllers\ReportController::class, 'exportProgresToPdf'])->middleware('can:view_reports')->name('report.progres.pdf');
+    Route::get('/report/luaran/pdf', [App\Http\Controllers\ReportController::class, 'exportLuaranToPdf'])->middleware('can:view_reports')->name('report.luaran.pdf');
+    Route::get('/report/rekonsiliasi/pdf', [App\Http\Controllers\ReportController::class, 'exportRekonsiliasiToPdf'])->middleware('can:view_reports')->name('report.rekonsiliasi.pdf');
+
+    // Report export routes - Excel
+    Route::get('/report/proposal/excel', [App\Http\Controllers\ReportController::class, 'exportProposalToExcel'])->middleware('can:view_reports')->name('report.proposal.excel');
+    Route::get('/report/proposal/single/{proposal}/excel', [App\Http\Controllers\ReportController::class, 'exportSingleProposalToExcel'])->middleware('can:view_reports')->name('report.proposal.single.excel');
+    Route::get('/report/keuangan/excel', [App\Http\Controllers\ReportController::class, 'exportKeuanganToExcel'])->middleware('can:view_reports')->name('report.keuangan.excel');
+    Route::get('/report/keuangan/single/{spj}/pdf', [App\Http\Controllers\ReportController::class, 'exportSingleSpjToPdf'])->middleware('can:view_reports')->name('report.keuangan.single.pdf');
+    Route::get('/report/keuangan/single/{spj}/excel', [App\Http\Controllers\ReportController::class, 'exportSingleSpjToExcel'])->middleware('can:view_reports')->name('report.keuangan.single.excel');
+    Route::get('/report/progres/excel', [App\Http\Controllers\ReportController::class, 'exportProgresToExcel'])->middleware('can:view_reports')->name('report.progres.excel');
+    Route::get('/report/progres/single/{logbook}/pdf', [App\Http\Controllers\ReportController::class, 'exportSingleLogbookToPdf'])->middleware('can:view_reports')->name('report.progres.single.pdf');
+    Route::get('/report/progres/single/{logbook}/excel', [App\Http\Controllers\ReportController::class, 'exportSingleLogbookToExcel'])->middleware('can:view_reports')->name('report.progres.single.excel');
+    Route::get('/report/luaran/excel', [App\Http\Controllers\ReportController::class, 'exportLuaranToExcel'])->middleware('can:view_reports')->name('report.luaran.excel');
+    Route::get('/report/luaran/single/{luaran}/pdf', [App\Http\Controllers\ReportController::class, 'exportSingleLuaranToPdf'])->middleware('can:view_reports')->name('report.luaran.single.pdf');
+    Route::get('/report/luaran/single/{luaran}/excel', [App\Http\Controllers\ReportController::class, 'exportSingleLuaranToExcel'])->middleware('can:view_reports')->name('report.luaran.single.excel');
+    Route::get('/report/rekonsiliasi/excel', [App\Http\Controllers\ReportController::class, 'exportRekonsiliasiToExcel'])->middleware('can:view_reports')->name('report.rekonsiliasi.excel');
 
     // Permission management (for admin) - will have manual permission checks in controller
     Route::get('/permissions', [PermissionController::class, 'index'])->middleware('can:view_permissions')->name('permissions.index');

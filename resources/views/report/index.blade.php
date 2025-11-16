@@ -2,73 +2,88 @@
 
 @section('title', 'Laporan')
 
+@section('breadcrumb')
+    <li class="breadcrumb-item"><a href="#">Laporan</a></li>
+    <li class="breadcrumb-item active">Index</li>
+@endsection
+
 @section('content')
-<div class="container">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="card shadow-sm">
-                <div class="card-header bg-white d-flex justify-content-between align-items-center">
-                    <h6 class="mb-0">Laporan dan Analisis</h6>
+<div class="row">
+    <div class="col-md-12">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <div class="caption">
+                    <i class="ti-bar-chart"></i> Laporan dan Analisis
                 </div>
-                <div class="card-body">
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <div class="card h-100 border-primary">
-                                <div class="card-body text-center">
-                                    <i class="fas fa-chart-bar fa-3x text-primary mb-3"></i>
-                                    <h5 class="card-title">Dashboard Eksekutif</h5>
-                                    <p class="card-text text-muted">Ringkasan metrik utama</p>
-                                    <a href="{{ route('dashboard') }}" class="btn btn-primary">Lihat</a>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card text-center h-100" style="border: 2px solid #007bff; border-radius: 8px;">
+                            <div class="card-body d-flex flex-column">
+                                <div class="mb-3">
+                                    <i class="ti-clipboard" style="font-size: 60px; color: #007bff;"></i>
+                                </div>
+                                <h5 class="card-title" style="font-weight: 600;">Laporan Proposal</h5>
+                                <p class="card-text text-muted mb-3" style="font-size: 14px;">Ringkasan metrik utama</p>
+                                <div class="mt-auto">
+                                    <a href="{{ route('report.proposal') }}" class="btn btn-primary" style="border-radius: 5px;">Lihat Laporan</a>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="card h-100 border-success">
-                                <div class="card-body text-center">
-                                    <i class="fas fa-file-invoice-dollar fa-3x text-success mb-3"></i>
-                                    <h5 class="card-title">Laporan Keuangan</h5>
-                                    <p class="card-text text-muted">Analisis penggunaan anggaran</p>
-                                    <a href="#" class="btn btn-success disabled">Tersedia Soon</a>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card text-center h-100" style="border: 2px solid #28a745; border-radius: 8px;">
+                            <div class="card-body d-flex flex-column">
+                                <div class="mb-3">
+                                    <i class="ti-money" style="font-size: 60px; color: #28a745;"></i>
+                                </div>
+                                <h5 class="card-title" style="font-weight: 600;">Laporan Keuangan</h5>
+                                <p class="card-text text-muted mb-3" style="font-size: 14px;">Analisis penggunaan anggaran</p>
+                                <div class="mt-auto">
+                                    <a href="{{ route('report.keuangan') }}" class="btn btn-success" style="border-radius: 5px;">Lihat Laporan</a>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="card h-100 border-info">
-                                <div class="card-body text-center">
-                                    <i class="fas fa-tasks fa-3x text-info mb-3"></i>
-                                    <h5 class="card-title">Laporan Progres</h5>
-                                    <p class="card-text text-muted">Status dan progres proyek</p>
-                                    <a href="#" class="btn btn-info disabled">Tersedia Soon</a>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card text-center h-100" style="border: 2px solid #17a2b8; border-radius: 8px;">
+                            <div class="card-body d-flex flex-column">
+                                <div class="mb-3">
+                                    <i class="ti-check-box" style="font-size: 60px; color: #17a2b8;"></i>
+                                </div>
+                                <h5 class="card-title" style="font-weight: 600;">Laporan Progres</h5>
+                                <p class="card-text text-muted mb-3" style="font-size: 14px;">Status dan progres proyek</p>
+                                <div class="mt-auto">
+                                    <a href="{{ route('report.progres') }}" class="btn btn-info" style="border-radius: 5px;">Lihat Laporan</a>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="card h-100 border-warning">
-                                <div class="card-body text-center">
-                                    <i class="fas fa-trophy fa-3x text-warning mb-3"></i>
-                                    <h5 class="card-title">Laporan Luaran</h5>
-                                    <p class="card-text text-muted">Pencapaian dan verifikasi hasil</p>
-                                    <a href="#" class="btn btn-warning disabled">Tersedia Soon</a>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card text-center h-100" style="border: 2px solid #ffc107; border-radius: 8px;">
+                            <div class="card-body d-flex flex-column">
+                                <div class="mb-3">
+                                    <i class="ti-cup" style="font-size: 60px; color: #ffc107;"></i>
+                                </div>
+                                <h5 class="card-title" style="font-weight: 600;">Laporan Luaran</h5>
+                                <p class="card-text text-muted mb-3" style="font-size: 14px;">Pencapaian dan verifikasi hasil</p>
+                                <div class="mt-auto">
+                                    <a href="{{ route('report.luaran') }}" class="btn btn-warning" style="border-radius: 5px;">Lihat Laporan</a>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="card h-100 border-secondary">
-                                <div class="card-body text-center">
-                                    <i class="fas fa-book fa-3x text-secondary mb-3"></i>
-                                    <h5 class="card-title">Rekonsiliasi Laporan</h5>
-                                    <p class="card-text text-muted">Verifikasi pengeluaran dan anggaran</p>
-                                    <a href="#" class="btn btn-secondary disabled">Tersedia Soon</a>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card text-center h-100" style="border: 2px solid #6c757d; border-radius: 8px;">
+                            <div class="card-body d-flex flex-column">
+                                <div class="mb-3">
+                                    <i class="ti-book" style="font-size: 60px; color: #6c757d;"></i>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card h-100 border-dark">
-                                <div class="card-body text-center">
-                                    <i class="fas fa-download fa-3x text-dark mb-3"></i>
-                                    <h5 class="card-title">Ekspor Data</h5>
-                                    <p class="card-text text-muted">CSV/Excel untuk analisis lanjutan</p>
-                                    <a href="#" class="btn btn-dark disabled">Tersedia Soon</a>
+                                <h5 class="card-title" style="font-weight: 600;">Rekonsiliasi Laporan</h5>
+                                <p class="card-text text-muted mb-3" style="font-size: 14px;">Verifikasi pengeluaran dan anggaran</p>
+                                <div class="mt-auto">
+                                    <a href="{{ route('report.rekonsiliasi') }}" class="btn btn-secondary" style="border-radius: 5px;">Lihat Laporan</a>
                                 </div>
                             </div>
                         </div>

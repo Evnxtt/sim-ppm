@@ -52,15 +52,10 @@ class Proposal extends Model
         return $this->belongsTo(Prodi::class, 'prodi_id');
     }
 
-    // Relationship to jurusan through prodi
-    public function jurusan()
+    // Accessor untuk jurusan melalui prodi
+    public function getJurusanAttribute()
     {
-        return $this->hasOneThrough(
-            Jurusan::class,    // Model yang akhirnya ingin kita dapatkan
-            Prodi::class,      // Model perantara
-            'jurusan_id',      // Foreign key pada tabel perantara (prodi.jurusan_id) yang mengarah ke jurusan
-            'prodi_id'         // Foreign key pada model utama (proposal.prodi_id) yang mengarah ke perantara
-        );
+        return $this->prodi ? $this->prodi->jurusan : null;
     }
 
     // Relationship to created by user

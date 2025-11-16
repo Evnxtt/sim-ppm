@@ -18,7 +18,11 @@ class SeleksiController extends Controller
      */
     public function admVerifikasi(): View
     {
-        
+        // Allow admin to access all features
+        if (!auth()->user()->hasAnyRole('admin', 'verifikator')) {
+            abort(403, 'Akses ditolak.');
+        }
+
         $proposals = Proposal::whereIn('status', ['submitted'])
             ->with(['dosenKetua', 'skemaHibah'])
             ->paginate(10);
@@ -30,7 +34,7 @@ class SeleksiController extends Controller
      */
     public function admDo(Request $request, Proposal $proposal): RedirectResponse
     {
-        if (!auth()->user()->hasRole('verifikator')) {
+        if (!auth()->user()->hasAnyRole('admin', 'verifikator')) {
             abort(403, 'Akses ditolak.');
         }
         
@@ -63,7 +67,7 @@ class SeleksiController extends Controller
      */
     public function revPenugasan(): View
     {
-        if (!auth()->user()->hasRole('verifikator')) {
+        if (!auth()->user()->hasAnyRole('admin', 'verifikator')) {
             abort(403, 'Akses ditolak.');
         }
         
@@ -78,7 +82,7 @@ class SeleksiController extends Controller
      */
     public function revAssign(Request $request, Proposal $proposal): RedirectResponse
     {
-        if (!auth()->user()->hasRole('verifikator')) {
+        if (!auth()->user()->hasAnyRole('admin', 'verifikator')) {
             abort(403, 'Akses ditolak.');
         }
         
@@ -109,7 +113,7 @@ class SeleksiController extends Controller
      */
     public function revDaftar(): View
     {
-        if (!auth()->user()->hasRole('reviewer')) {
+        if (!auth()->user()->hasAnyRole('admin', 'reviewer')) {
             abort(403, 'Akses ditolak.');
         }
         
@@ -125,7 +129,8 @@ class SeleksiController extends Controller
     public function revNilai(Request $request, PenugasanReviewer $penugasan): View|RedirectResponse
     {
         $user = auth()->user();
-        if (!$user->hasRole('reviewer') || $penugasan->reviewer_id !== $user->id) {
+        // Allow admin to access all features
+        if (!$user->hasRole('admin') && (!$user->hasRole('reviewer') || $penugasan->reviewer_id !== $user->id)) {
             abort(403);
         }
 
@@ -177,7 +182,7 @@ class SeleksiController extends Controller
      */
     public function plenoIndex(): View
     {
-        if (!auth()->user()->hasRole('manajer_skema')) {
+        if (!auth()->user()->hasAnyRole('admin', 'manajer_skema')) {
             abort(403, 'Akses ditolak.');
         }
         
@@ -192,10 +197,10 @@ class SeleksiController extends Controller
      */
     public function plenoFinal(Request $request, Proposal $proposal): RedirectResponse
     {
-        if (!auth()->user()->hasRole('manajer_skema')) {
+        if (!auth()->user()->hasAnyRole('admin', 'manajer_skema')) {
             abort(403, 'Akses ditolak.');
         }
-        
+
         $request->validate([
             'rekomendasi' => 'required|in:diterima,ditolak,revisi',
             'catatan' => 'nullable|string',
@@ -208,9 +213,9 @@ class SeleksiController extends Controller
             'revisi' => 'revisi',
             default => 'revisi'
         };
-        
+
         $proposal->update(['status' => $newStatus]);
-        
+
         // Create status log
         $proposal->statusLog()->create([
             'status' => $newStatus,
@@ -233,5 +238,21 @@ class SeleksiController extends Controller
         );
 
         return redirect()->route('seleksi.pleno_index')->with('success', 'Keputusan berhasil disimpan.');
+    }
+
+    /**
+     * View reviewer's evaluation
+     */
+    public function revLihat(PenugasanReviewer $penugasan): View
+    {
+        $user = auth()->user();
+        // Allow admin to access all features
+        if (!$user->hasRole('admin') && (!$user->hasRole('reviewer') || $penugasan->reviewer_id !== $user->id)) {
+            abort(403);
+        }
+
+        $penugasan->load(['proposal.dosenKetua', 'proposal.skemaHibah', 'penilaian']);
+
+        return view('seleksi.rev_lihat', compact('penugasan'));
     }
 }

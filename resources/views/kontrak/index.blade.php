@@ -2,113 +2,136 @@
 
 @section('title', 'Kontrak PPM')
 
-@section('content')
-<div class="container">
-    <!-- Search form -->
-    <nav>
-        <ul class="pagination pagination-sm">
-            {{ $kontraks->links() }}
-        </ul>
-    </nav>
+@section('breadcrumb')
+    <li class="breadcrumb-item"><a href="#">Pelaksanaan</a></li>
+    <li class="breadcrumb-item active">Kontrak & Termin</li>
+@endsection
 
-    <div class="d-flex justify-content-between align-items-center mb-2">
-        <h6 class="mb-0">Kontrak & Termin</h6>
-        <form class="d-inline-flex" method="get" action="{{ route('kontrak.index') }}">
-            <input class="form-control form-control-sm me-2" name="q" placeholder="Cari kontrak/proposal..." value="{{ request('q', '') }}">
-            <button class="btn btn-sm btn-outline-secondary">Cari</button>
-        </form>
+@section('content')
+<div class="row">
+    <!-- Search and pagination section -->
+    <div class="col-md-12">
+        <nav>
+            <ul class="pagination pagination-sm">
+                {{ $kontraks->links() }}
+            </ul>
+        </nav>
+    </div>
+
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="mb-0">Kontrak & Termin</h6>
+            <form class="d-inline-flex" method="get" action="{{ route('kontrak.index') }}">
+                <input class="form-control form-control-sm me-2" name="q" placeholder="Cari kontrak/proposal..." value="{{ request('q', '') }}">
+                <button class="btn btn-sm btn-outline-secondary">Cari</button>
+            </form>
+        </div>
     </div>
 
     <!-- Main Kontrak Section -->
-    <div class="card shadow-sm mb-3">
-        <div class="card-header bg-white d-flex justify-content-between">
-            <span>Daftar Kontrak</span>
-            @can('view_kontrak')
-                <a class="btn btn-sm btn-primary" href="{{ route('kontrak.create') }}">+ Buat Kontrak</a>
-            @endcan
-        </div>
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-striped align-middle">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Nomor</th>
-                            <th>Tanggal</th>
-                            <th>Nilai (Rp)</th>
-                            <th>Proposal</th>
-                            <th>Termin</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($kontraks as $index => $kontrak)
+    <div class="col-md-12">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <div class="caption">
+                    <i class="ti-files"></i> Daftar Kontrak
+                </div>
+                @can('view_kontrak')
+                    <a class="btn btn-sm btn-primary" href="{{ route('kontrak.create') }}"><i class="ti-plus me-1"></i>Buat Kontrak</a>
+                @endcan
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="thead-dark">
                             <tr>
-                                <td>{{ $index + 1 }}</td>
-                                <td>{{ $kontrak->nomor ?? '-' }}</td>
-                                <td>{{ $kontrak->tanggal ? \Carbon\Carbon::parse($kontrak->tanggal)->format('d/m/Y') : '-' }}</td>
-                                <td>{{ number_format($kontrak->nilai_disetujui ?? 0, 0, ',', '.') }}</td>
-                                <td>{{ $kontrak->proposal->kode ?? 'N/A' }} — <span class="text-truncate d-inline-block" style="max-width:360px">{{ $kontrak->proposal->judul ?? 'N/A' }}</span></td>
-                                <td>{{ $kontrak->termin->count() }}</td>
-                                <td>
-                                    <a class="btn btn-sm btn-outline-secondary" href="{{ route('kontrak.show', $kontrak) }}">Detail</a>
-                                    @if($kontrak->status !== 'selesai')
-                                        <button class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#finishModalFirst{{ $kontrak->id }}">Selesai</button>
-                                    @endif
-                                </td>
+                                <th scope="col">#</th>
+                                <th scope="col">Nomor</th>
+                                <th scope="col">Tanggal</th>
+                                <th scope="col">Nilai (Rp)</th>
+                                <th scope="col">Proposal</th>
+                                <th scope="col">Termin</th>
+                                <th scope="col">Aksi</th>
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="7" class="text-muted">Belum ada kontrak</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            @forelse($kontraks as $index => $kontrak)
+                                <tr>
+                                    <td>{{ $index + 1 }}</td>
+                                    <td>{{ $kontrak->nomor ?? '-' }}</td>
+                                    <td>{{ $kontrak->tanggal ? \Carbon\Carbon::parse($kontrak->tanggal)->format('d/m/Y') : '-' }}</td>
+                                    <td>{{ number_format($kontrak->nilai_disetujui ?? 0, 0, ',', '.') }}</td>
+                                    <td>{{ $kontrak->proposal->kode ?? 'N/A' }} — <span class="text-truncate d-inline-block" style="max-width:360px">{{ $kontrak->proposal->judul ?? 'N/A' }}</span></td>
+                                    <td>{{ $kontrak->termin->count() }}</td>
+                                    <td>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="btn btn-sm btn-outline-info" href="{{ route('kontrak.show', $kontrak) }}" title="Detail"><i class="ti-info"></i></a>
+                                            @if($kontrak->status !== 'selesai')
+                                                <button class="ml-2 btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#finishModalFirst{{ $kontrak->id }}" title="Selesai"><i class="ti-check"></i></button>
+                                            @endif
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted">Belum ada kontrak</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- Kandidat Kontrak Baru Section (only for authorized users) -->
     @can('view_kontrak')
-    <div class="card shadow-sm">
-        <div class="card-header bg-white">Kandidat Kontrak Baru (status: diterima)</div>
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-sm align-middle">
-                    <thead>
-                        <tr>
-                            <th>Kode</th>
-                            <th>Judul</th>
-                            <th>Total Usulan</th>
-                            <th>Plafon Skema</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($candidateProposals as $proposal)
+    <div class="col-md-12">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <div class="caption">
+                    <i class="ti-files"></i> Kandidat Kontrak Baru (status: diterima)
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="thead-dark">
                             <tr>
-                                <td>{{ $proposal->kode }}</td>
-                                <td class="text-truncate" style="max-width:520px;">{{ $proposal->judul }}</td>
-                                <td>{{ number_format($proposal->total_usulan ?? 0, 0, ',', '.') }}</td>
-                                <td>{{ number_format($proposal->skemaHibah->plafon_maks ?? 0, 0, ',', '.') }}</td>
-                                <td>
-                                    @can('create_kontrak')
-                                        <a class="btn btn-sm btn-primary" href="{{ route('kontrak.create') }}?proposal_id={{ $proposal->id }}">Buat</a>
-                                    @endcan
-                                </td>
+                                <th scope="col">Kode</th>
+                                <th scope="col">Judul</th>
+                                <th scope="col">Total Usulan</th>
+                                <th scope="col">Plafon Skema</th>
+                                <th scope="col">Aksi</th>
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="5" class="text-muted">Tidak ada</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            @forelse($candidateProposals as $proposal)
+                                <tr>
+                                    <td>{{ $proposal->kode }}</td>
+                                    <td class="text-truncate" style="max-width:520px;">{{ $proposal->judul }}</td>
+                                    <td>{{ number_format($proposal->total_usulan ?? 0, 0, ',', '.') }}</td>
+                                    <td>{{ number_format($proposal->skemaHibah->plafon_maks ?? 0, 0, ',', '.') }}</td>
+                                    <td>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            @can('create_kontrak')
+                                                <a class="btn btn-sm btn-primary" href="{{ route('kontrak.create') }}?proposal_id={{ $proposal->id }}" title="Buat"><i class="ti-plus"></i></a>
+                                            @endcan
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted">Tidak ada</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
     @endcan
-    
+
     <!-- Modals for finishing contracts -->
     @foreach($kontraks as $kontrak)
         <!-- First Confirmation Modal -->
@@ -128,13 +151,13 @@
                         <p class="text-info"><strong>Catatan:</strong> Pastikan semua termin telah dicairkan sebelum menyelesaikan kontrak.</p>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                        <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#finishModalSecond{{ $kontrak->id }}" data-bs-dismiss="modal">Lanjutkan</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="ti-arrow-left me-1"></i>Batal</button>
+                        <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#finishModalSecond{{ $kontrak->id }}" data-bs-dismiss="modal"><i class="ti-arrow-right me-1"></i>Lanjutkan</button>
                     </div>
                 </div>
             </div>
         </div>
-        
+
         <!-- Second Confirmation Modal -->
         <div class="modal fade" id="finishModalSecond{{ $kontrak->id }}" tabindex="-1" aria-labelledby="finishModalSecondLabel{{ $kontrak->id }}" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
@@ -154,11 +177,11 @@
                         <p class="text-warning">Pastikan semua termin telah dicairkan sebelum menyelesaikan kontrak.</p>
                     </div>
                     <div class="modal-footer d-flex justify-content-center">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kembali</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="ti-arrow-left me-1"></i>Kembali</button>
                         <form action="{{ route('kontrak.finish', $kontrak) }}" method="POST" class="d-inline">
                             @csrf
                             @method('PUT')
-                            <button type="submit" class="btn btn-danger btn-lg">SETUJU KONTRAK SELESAI</button>
+                            <button type="submit" class="btn btn-danger btn-lg"><i class="ti-check me-1"></i>SETUJU KONTRAK SELESAI</button>
                         </form>
                     </div>
                 </div>
